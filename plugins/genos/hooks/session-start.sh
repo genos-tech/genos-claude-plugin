@@ -6,8 +6,12 @@
 genos_hooks_off && exit 0
 genos_read_input
 
-# Once /genos:setup has written the rules block to a memory file, Claude already has these rules: say nothing.
-genos_rules_installed && exit 0
+# Once /genos:setup has written the rules block to a memory file, Claude already has these rules: do not repeat
+# them. One line stays, because Genos tools that are only listed by name were read as not connected (MIP-2668).
+if genos_rules_installed; then
+    genos_emit_context SessionStart "Genos tools may be listed only by name (deferred); load them (ToolSearch) before deciding Genos is not connected, and when given work, start from its Genos task."
+    exit 0
+fi
 
 # Whether the Genos connector is signed in cannot be checked from a hook, so the text is conditional:
 # Claude sees its own tool list and stays silent when no Genos tools are there.
