@@ -34,6 +34,14 @@ into one paragraph. Write a bold first line, then one list item per label
 - **Left:** nothing for this task. Follow-up filed: `#PRJ-130`.
 ```
 
+## Sub-task (one line, on each finished sub-task, also when the parent has the long comment)
+
+```
+**Done, not merged:** <what>, in <link>. Checked: <how>. Not checked: <what>.
+```
+
+A status reason with a commit and a test count is not enough: say what was not checked.
+
 ## Blocked
 
 ```
@@ -48,6 +56,7 @@ into one paragraph. Write a bold first line, then one list item per label
 
 ```
 **Status: Pending.** Done in <pull request link>; waits for the merge, which closes this task.
+**Status: Pending.** Waits for your answer: <the questions, each with a recommendation>.
 **Status: Closed.** Shipped in <link>; nothing is left.
 **Status: Open again.** <why it is not finished>.
 ```

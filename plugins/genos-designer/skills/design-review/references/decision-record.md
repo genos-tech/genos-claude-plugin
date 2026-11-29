@@ -12,10 +12,10 @@ Decided by: the person | proposed by the assistant, approved by the person | the
 (within the task; reversible: yes/no)
 
 ## Decision
-What we chose, in one or two sentences.
-
-## Why
-The reason that decided it.
+One line per choice, also what was dropped or put off, each with its reason:
+- <choice>, because <reason>. (chosen by the person | proposed by the assistant, accepted)
+- Dropped: <what>, because <reason, or "no reason given">.
+- Not seen by the person yet: <a choice the assistant filled in>.
 
 ## Context
 Why this came up, in two or three sentences.
