@@ -3,11 +3,18 @@
 Connect Claude to your Genos workspace and teach it how to work there. The plugin bundles:
 
 - **The Genos connector.** Claude reads and changes your Genos tasks, milestones, notes and comments through
-  Genos's MCP server at `https://api.genosai.dev/api/public/v1/mcp`. The plugin contains no API key or token.
+  Genos's MCP server at `https://api.genosai.dev/api/public/v1/mcp/core`. The plugin contains no API key or token.
   You sign in with your own Genos account, and Claude can only do what that account can already do.
-- **Three skills.** `genos-workflow` for day-to-day work on tasks, milestones and notes;
-  `genos-product-team` for software and product work (branches, pull requests, bugs, releases); and
-  `genos-setup` for a first-time workspace setup.
+- **Skills you can call by name.** `/genos:setup` (run it once), `/genos:catchup`, `/genos:wrapup`,
+  `/genos:weekly-review`, `/genos:create-task`, `/genos:plan-project`, `/genos:record-decision`,
+  `/genos:meeting-notes`, `/genos:triage`, `/genos:tidy-board`, `/genos:handoff`, `/genos:html-page`,
+  `/genos:dashboard-page`, `/genos:unread-summary` and `/genos:comments-waiting-on-me`.
+- **Three small hooks** (Claude Code) that only suggest keeping your work in Genos. Set `GENOS_HOOKS=off` to turn
+  them off.
+
+Role packs are separate plugins that install next to `genos`: `genos-engineering`, `genos-product`,
+`genos-designer`, `genos-sales`, `genos-marketing`, `genos-support`, `genos-research`, `genos-teaching`,
+`genos-student` and `genos-founder`.
 
 You need a Genos account on a plan that includes the connector: **Core or above**. The first month of Core is
 free for new users.
@@ -19,8 +26,14 @@ free for new users.
 /plugin install genos@genos
 ```
 
-Then connect Genos: run `/mcp`, choose **genos**, and sign in. Genos shows its own consent page, which names the
-app asking for access and the permissions it requests. Allow access only if you recognize the app.
+Then:
+
+1. Connect Genos: run `/mcp`, choose **genos**, and sign in. Genos shows its own consent page, which names the
+   app asking for access and the permissions it requests. Allow access only if you recognize the app.
+2. Run `/genos:setup`. It checks the connection and, after your yes, saves the Genos working rules to the memory
+   file you choose.
+
+For a role pack, for example `/plugin install genos-engineering@genos`.
 
 To try a local copy instead, clone this repository and run `claude --plugin-dir ./plugins/genos`.
 
@@ -30,10 +43,13 @@ To try a local copy instead, clone this repository and run `claude --plugin-dir 
 2. In claude.ai open **Customize → Plugins**, choose **Add**, and upload the zip. Claude Desktop has the same
    screen under its own **Customize** settings.
 3. Open the plugin's **Connectors** tab and choose **Genos**. Sign in and allow access on the Genos consent page.
+4. Ask Claude to set up Genos (the `setup` skill).
+
+Each role pack has its own zip on the same release page.
 
 ## Connect any other AI app
 
-Genos lists the connector address under **Settings → Developer → Connect an AI app**. Any client that supports
+Genos lists the connector address under **Settings → Developer → Connect your AI**. Any client that supports
 remote MCP servers can use it. Sign-in uses your Genos account and needs no API key.
 
 ## Try it
@@ -61,9 +77,10 @@ releases page. Each release is tagged with its version.
 
 | Path | What it is |
 | --- | --- |
-| `.claude-plugin/marketplace.json` | The marketplace that lists the plugin |
-| `plugins/genos/` | The plugin: manifest, connector address, skills |
-| `genos-claude-plugin.zip` | Built by the release workflow on each version tag; not stored in the repository |
+| `.claude-plugin/marketplace.json` | The marketplace that lists the plugins |
+| `plugins/genos/` | The main plugin: manifest, connector address, skills, hooks |
+| `plugins/genos-<role>/` | The role packs: skills only |
+| `*-plugin.zip` | Built by the release workflow on each version tag; not stored in the repository |
 
 ## License
 
