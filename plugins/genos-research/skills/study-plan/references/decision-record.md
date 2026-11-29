@@ -12,10 +12,11 @@ Decided by: the person | proposed by the assistant, approved by the person | the
 (within the task; reversible: yes/no)
 
 ## Decision
-One line per choice, also what was dropped or put off, each with its reason:
-- <choice>, because <reason>. (chosen by the person | proposed by the assistant, accepted)
-- Dropped: <what>, because <reason, or "no reason given">.
-- Not seen by the person yet: <a choice the assistant filled in>.
+One line per choice, also what was dropped or put off, each with its reason and what was considered, also for the
+person's own choices ("owner gave no reason" when they gave none):
+- <choice>, because <reason>; considered: <other options, or "none named">. (chosen by the person | proposed by the assistant, accepted)
+- Dropped: <what>, because <reason, or "owner gave no reason">; considered: <...>.
+- Not seen by the person yet: <a choice the assistant filled in>. List these and update the note before the task is Closed.
 
 ## Context
 Why this came up, in two or three sentences.
@@ -28,7 +29,8 @@ Why this came up, in two or three sentences.
 What gets easier, what gets harder, what to watch, when to revisit it.
 
 ## Links
-The task, related notes, the chat or comment where it was said.
+The task, related notes, the chat or comment where it was said. A note kept on a milestone is also linked in a comment
+on the task it decides.
 ```
 
 The comment that points to it:

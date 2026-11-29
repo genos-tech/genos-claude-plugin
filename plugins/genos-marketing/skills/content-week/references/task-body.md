@@ -35,13 +35,14 @@ bug's acceptance criteria; add the approach once the cause is known.
 
 ## When finished work is sent back
 
-Reopen the task (status with a reason) and append to its body:
+Reopen the task (status with a reason), fix its title if it is no longer true, and append to its body:
 
 ```
 ### 🔁 Sent back 2026-03-04
 > the person's words
 
 - Done now means: new observable result
+- Approach now: how it will be done, in one to three lines
 ```
 
 A new task also gets a parent that will outlive it, and what blocks it and what it blocks.
