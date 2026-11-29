@@ -23,7 +23,7 @@ You get: today on one screen, from Genos, and up to three next steps.
    - Blocked and waiting: what blocks them, whom they hold up, and `delegated` tasks, longest quiet first.
    - Next: the top three of `suggested_next` with its reasons. If `importance.suggestions` has one, ask it as a question.
    Say which window you read (`window.since`). If nothing is new, say so in one line and list nothing old.
-5. Offer up to three actions, numbered, each answerable in a word: start a task (set it in progress, with a comment saying why), reply to a mention (show the draft: for a task comment it is posted with `add_comment`; for a chat or note mention there is no tool to post, so the person sends it), add today's to-dos (only if `create_todo_item` is available), nudge someone on a delegated task (a comment that mentions them; show it first). Then stop.
+5. Offer up to three actions, numbered, each answerable in a word: start a task (set it in progress, with a comment saying why), reply to a mention (show the draft: for a task comment it is posted with `add_comment`; for a chat or note mention there is no tool to post, so the person sends it), add today's to-dos (only if `create_todo_item` is available), nudge someone on a delegated task (a comment that mentions them; show it first), or, when a chart or timeline would show the picture better than text, save one as a page (`/genos:html-page`). Then stop.
 6. Only after the person picks: do it with one call where possible (`update_tasks_bulk` with a reason per task, `add_comment`), then say exactly what changed, with links.
 
 ## Leaves behind

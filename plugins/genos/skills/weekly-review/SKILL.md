@@ -20,8 +20,8 @@ You get: the week in one screen and a next-week top five. A personal note only i
    - Slipped: overdue or due dates passed, and why if a comment says so.
    - Stuck: stale tasks and blockers (`waiting_on_others`), longest quiet first.
    - Next week: a top five from due dates, milestones near their end and `suggested_next`, one reason each. Let the person disagree.
-6. Offer: save this as a personal note titled "Weekly review <YYYY-MM-DD>", and reprioritize with `update_tasks_bulk` (a reason per task). Stop.
-7. After a yes: `create_note` (note_type personal) with the answer, or one `update_tasks_bulk`. Say what you wrote, with a link.
+6. Offer: save this as a personal note titled "Weekly review <YYYY-MM-DD>", and reprioritize with `update_tasks_bulk` (a reason per task). When the numbers or the plan are easier seen than read (a chart by project, a timeline), offer a page too: `/genos:html-page`. Stop.
+7. After a yes: `create_note` (note_type personal) with the answer, the page, or one `update_tasks_bulk`. Say what you wrote, with a link.
 
 ## Leaves behind
 The chat summary. After a yes, a personal note and the priority changes.

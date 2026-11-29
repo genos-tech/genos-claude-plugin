@@ -50,3 +50,18 @@ genos_rules_installed() {
     done
     return 1
 }
+
+# Where a command starts: the beginning, after ; & | ( or a new line (`\n` in the JSON text), then any
+# VAR=value or wrapper words. So `echo "gh pr create"` is not a match, `cd x && git commit` is.
+# Match these against a command's own text (its JSON string value), never a whole hook input or line.
+genos_re_start='(^|[;&|(]|\\n)[[:space:]]*(([A-Za-z_][A-Za-z0-9_]*=[^[:space:]]*|then|do|else|time|sudo|env|command|timeout[[:space:]]+[0-9]+[smh]?)[[:space:]]+)*'
+GENOS_RE_PR_CREATE="${genos_re_start}"'gh[[:space:]]+pr[[:space:]]+create'
+# `git commit`, `git -C dir commit`; not `git commit-tree`.
+GENOS_RE_COMMIT="${genos_re_start}"'git[[:space:]]+(-[cC][[:space:]]+[^[:space:]]+[[:space:]]+)*commit([^-[:alnum:]_]|$)'
+
+# genos_commands: reads JSON text on stdin and prints the value of every "command" key, one per line
+# (no unescaping). A quote inside another JSON string is escaped, so this matches the key only.
+genos_commands() {
+    grep -Eo '"command"[[:space:]]*:[[:space:]]*"([^"\\]|\\.)*"' |
+        sed 's/^"command"[[:space:]]*:[[:space:]]*"//; s/"$//'
+}

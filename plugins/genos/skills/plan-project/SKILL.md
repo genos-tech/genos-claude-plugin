@@ -9,7 +9,7 @@ You get: a milestone with a goal, an order of work and 3 to 10 tasks wired with 
 
 ## Input
 - The goal, in the person's words. If it is one line, ask one question for the result that would make it a success. Never ask for tasks: you write them.
-- The project: ask only if two match. Never create a project: if none fits, say so and ask.
+- The project: ask only if two match. Never create a project: if none fits, say so and ask. If there is no project at all, say to create the first one in the Genos app (Tasks > New Project) and then run `/genos:plan-project` again, and stop.
 - A due date only if they give one.
 
 ## Steps
@@ -18,7 +18,7 @@ You get: a milestone with a goal, an order of work and 3 to 10 tasks wired with 
 3. Draft, in this order: the milestone (goal, success criteria, in scope, out of scope, risks, order of work: first task, parallel tasks, what blocks what, when each parent closes); 3 to 10 tasks, each with a short real body (summary, why, acceptance criteria a stranger can check; see `references/task-body.md`); dependencies by index (`blocked_by_indexes`): every task has a blocker unless it can start at once, and each of those is marked "starts at once" in the plan; a parent task for any group of siblings (`parent_index`). Adding to an existing milestone: first read its tasks (`list_task_dependencies` with `milestone_id`) and wire the new tasks to the ones already there (`references/task-relations.md`).
 4. Call `list_project_tags` for the project: it may require fields on a new task (tags, priority, effort; see `task_field_rules`), and `create_task_plan` refuses a milestone that lacks them too. Show the plan as a numbered list with each task's blockers or "starts at once" and its parent, at most 25 lines, and ask for every required field, for the milestone and for the tasks, in the same message; never guess one. Ask: "Create this in <project>, yes/no?" Stop.
 5. After a yes: one `create_task_plan` call (`project_id`, `milestone`, `tasks`, `blocked_by_indexes`, `parent_index`; max 20 tasks). Assign tasks only to the person, unless they named others. Then read the graph back with `list_task_dependencies` (`milestone_id`): any task with no parent, or with no blocker and not marked "starts at once", is reported and fixed with `update_task_dependencies`; a link to a task outside the plan is added the same way.
-6. Optional, if the plan has reasons worth keeping: `create_note` (note_type task, with the project id and the milestone's backing task) titled "Plan: <goal>", then `add_comment` on the milestone's task with the link.
+6. Optional, if the plan has reasons worth keeping: `create_note` (note_type task, with the project id and the milestone's backing task) titled "Plan: <goal>", then `add_comment` on the milestone's task with the link. (An architecture or flow is an HTML page, not note text: make it with `/genos:html-page` on the milestone's task, and put a short summary linking it in the plan note. `save_html_note` is on the `core` address; if it is missing or refused, draw it as text in the note.)
 7. Say what was created, with links, each task's blockers, any gap you fixed, and name the first task to start.
 
 ## Leaves behind

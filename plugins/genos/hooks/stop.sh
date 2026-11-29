@@ -13,7 +13,10 @@ transcript=$(genos_json_string transcript_path)
 [ -n "$transcript" ] && [ -r "$transcript" ] || exit 0
 
 # Work done so far, counted from the transcript's tool calls: commits and PR creations, and Genos calls.
-work=$(grep -Ec '"name"[[:space:]]*:[[:space:]]*"Bash".*(git[[:space:]]+(-[cC][[:space:]]+[^[:space:]]+[[:space:]]+)*commit[^-[:alnum:]_]|gh[[:space:]]+pr[[:space:]]+create)' "$transcript" 2>/dev/null || true)
+# Only a Bash call's command is read, and only where it runs something: `grep "git commit" .` or a
+# description that mentions it is not work.
+work=$(grep -E '"name"[[:space:]]*:[[:space:]]*"Bash"' "$transcript" 2>/dev/null |
+    genos_commands | grep -Ec "$GENOS_RE_PR_CREATE|$GENOS_RE_COMMIT" || true)
 genos=$(grep -Ec '"name"[[:space:]]*:[[:space:]]*"mcp__[^"]*[Gg]enos[^"]*"' "$transcript" 2>/dev/null || true)
 work=${work:-0}
 genos=${genos:-0}

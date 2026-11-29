@@ -12,7 +12,7 @@ students and hiring. Several can apply. Add-ons sit inside the same markers (see
 ## Core block (everyone)
 
 ```text
-<!-- genos-rules:begin v2 (written by /genos:setup; edit freely, setup shows changes before it replaces this block) -->
+<!-- genos-rules:begin v3 (written by /genos:setup; edit freely, setup shows changes before it replaces this block) -->
 ## Genos: where my work is tracked
 I track my work in Genos through its connector (the Genos tools). When no Genos tools are connected, ignore this section.
 
@@ -23,6 +23,7 @@ Reading
 Where things go
 - Search (search_workspace) before you create a task or a note: a duplicate is worse than a missing one.
 - Work to do is a task, what happened is a comment on it, anything worth finding again is a note on the task. Separate work gets its own task, not a wider one.
+- Explain anything visual (a diagram, flow, architecture, state or status flow, timeline, comparison, dashboard) with an HTML note (save_html_note, or /genos:html-page), not a plain note, and put a short text summary that links it in the comment or task. If the tool is missing or the plan refuses it (Free), write a plain note with a text diagram.
 - A new task gets a parent that will outlive it, plus what blocks it and what it blocks, wired with ids from what you read. Never guess an id.
 - Every decision, mine or one you made for me, gets a note titled "Decision: ..." with why, what else was considered, who decided and the date. Update the existing one; a reversal marks the old one superseded.
 - The result of an investigation or a test goes in a findings note: what you checked, how, and what you did not check.
