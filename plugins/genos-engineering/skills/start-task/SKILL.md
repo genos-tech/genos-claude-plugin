@@ -1,6 +1,6 @@
 ---
 name: start-task
-description: Pick up a Genos task and start it properly: read the whole task and its comments, check what blocks it, check whether a branch or pull request is already linked, check whether the code on the main branch already does it, set the task to in progress with a comment saying why, and post a short plan. Use when the person says "start PRJ-12", "work on this task", "pick up this ticket", "I'm starting on", or types /genos-engineering:start-task. Uses get_task, get_task_blockers, find_task_by_delivery, list_my_tasks, update_task, add_comment, create_note. Writes a status, a comment and maybe a note.
+description: Pick up a Genos task and start it properly: read the whole task and its comments, check what blocks it, check whether a branch or pull request is already linked, check whether the code on the main branch already does it, set the task to in progress with a comment saying why, and post a short plan. Use when the person says "start PRJ-12", "work on this task", "pick up this ticket", "I'm starting on", or types /genos-engineering:start-task. Uses get_task, get_task_history, get_task_blockers, find_task_by_delivery, list_my_tasks, update_task, add_comment, create_note. Writes a status, a comment and maybe a note.
 ---
 
 # Start a task
@@ -11,7 +11,7 @@ You get: a task read in full, a true status (in progress, with a reason), a plan
 - The task: a display id, a Genos link, or the task of the branch you are on. None given: `list_my_tasks` (limit 5) and ask which. Never ask what the task says: read it.
 
 ## Steps
-1. Call `get_task`. Read the body, the acceptance criteria and every comment; the newest comment may change the scope. Genos tools missing: say so, suggest /genos:setup, stop.
+1. Call `get_task`. Read the body, the acceptance criteria and every comment; the newest comment may change the scope. Then check the few latest entries of `get_task_history` (people and other AI apps change the same task) and read what a new entry points to; check again before you report. Genos tools missing: say so, suggest /genos:setup, stop.
 2. Call `get_task_blockers`. An open blocker: say what it is and ask whether to start anyway. Assigned to someone else: ask before taking it over.
 3. Unless you are on the default branch, call `find_task_by_delivery` with the current branch (`git branch --show-current`) and repo. A match for this task: a branch or pull request already exists, so continue it, do not start a second one. A match for another task: you are on that task's branch, so start this one on a new branch or worktree off a fresh `main`. Empty means "not linked"; never guess from titles.
 4. Look at the code on the main branch (`git fetch`, then read it), not only at your checkout: the bug may be fixed, the feature half there. Say what you found. Work on your own branch or worktree, never in the person's checkout.

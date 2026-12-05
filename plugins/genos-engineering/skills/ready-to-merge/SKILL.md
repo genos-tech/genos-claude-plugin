@@ -1,6 +1,6 @@
 ---
 name: ready-to-merge
-description: Post the "Ready to merge" (or "Not ready to merge") comment on a Genos task: every pull request with its link, merge order, checks and reviews, whether it is safe alone, and a plain "merge now: yes" or "no" for each. Never says ready while a required check is red or unread. Use when the person says "is this ready to merge", "post the ready to merge comment", "which PRs can I merge", "are my PRs green", or types /genos-engineering:ready-to-merge. Uses get_task, list_my_tasks, get_pr, list_pr_reviews, add_comment, update_task. Writes one comment and a status after a yes.
+description: Post the "Ready to merge" (or "Not ready to merge") comment on a Genos task: every pull request with its link, merge order, checks and reviews, whether it is safe alone, and a plain "merge now: yes" or "no" for each. Never says ready while a required check is red or unread. Use when the person says "is this ready to merge", "post the ready to merge comment", "which PRs can I merge", "are my PRs green", or types /genos-engineering:ready-to-merge. Uses get_task, get_task_history, list_my_tasks, get_pr, list_pr_reviews, add_comment, update_task. Writes one comment and a status after a yes.
 ---
 
 # Ready to merge
@@ -11,7 +11,7 @@ You get: one comment on the task that tells the person which pull requests are s
 - The task, or the task of the current branch. No list of pull requests: read them from the task's deliveries, and `list_my_tasks` with `delivery: "open_pr"` for what is in flight.
 
 ## Steps
-1. Call `get_task` and read `deliveries` (every pull request, its state) and the comments. A pull request the person names that is not linked: show it, then `add_task_delivery` after a yes. Genos tools missing: say so, suggest /genos:setup, stop.
+1. Call `get_task` and read `deliveries` (every pull request, its state) and the comments. Check the few latest entries of `get_task_history` and read what a new entry points to (a new requirement or decision can change "ready"); check again before you post. A pull request the person names that is not linked: show it, then `add_task_delivery` after a yes. Genos tools missing: say so, suggest /genos:setup, stop.
 2. For each pull request call `get_pr` (draft, open, merged: it does not return checks) and `list_pr_reviews` (the verdicts; an empty list means "no reviews", never approval). Read the checks with `gh pr checks <url> --required`. It says "no required checks" when the repository has none: then read all checks (`gh pr checks <url>`) and say that none is required. The GitHub address is on `/mcp/github` (what each tool gives: `references/github.md`); without it use `gh` for the state too. Checks unreadable: the state is "unknown", so "merge now: no".
 3. Give each pull request one line: `merge now: yes` only if it is not a draft, every required check is green, changes are not requested, and the pull requests it depends on are merged. Otherwise `merge now: no` and the reason (checks running, check red and why, a prerequisite, a decision pending). Order: backend before what depends on it; add *safe alone*, *only after <link>*, *must not merge alone (why)* or *hold*.
 4. Check the task-id rule: only the last pull request's branch carries the task id. Earlier branch with the id: say the task closes on that merge and will be reopened.

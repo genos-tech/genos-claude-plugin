@@ -18,7 +18,7 @@ You get: a hand-off note, a completion comment and a status that is true, so the
 4. Decide the true status: Closed only if nothing is left and the person has seen every choice made in it (list any still marked unseen and update the decision note first); Pending, never Open, when it waits for the person's answer, look or merge; Blocked with what it waits for; WIP only if someone works on it now (not after a hand-off). Say it with its reason.
 5. If the next steps need more than a comment (a design, a long list), draft a note "Hand-off: <task title> <YYYY-MM-DD>" for the task's project.
 6. Show the comment, the status with its reason, and the note outline. Ask: "Post this, yes/no?" Stop.
-7. After a yes: `create_note` (note_type task, project and task ids) if there is a note; `add_comment` with the comment, written as a bold first line and then one list item per label (`- **Next:** ...`), because a single line break shows as a space and the labels would run together; `update_task` with the status and a `reason` (it is posted as a comment). Say what changed, with links.
+7. After a yes: first read the few latest entries of `get_task_history` again; if someone else changed the task since step 1, read what the entry points to and show the new draft before posting. Then `create_note` (note_type task, project and task ids) if there is a note; `add_comment` with the comment, written as a bold first line and then one list item per label (`- **Next:** ...`), because a single line break shows as a space and the labels would run together; `update_task` with the status and a `reason` (it is posted as a comment). Say what changed, with links.
 
 ## Leaves behind
 One completion comment, optionally a hand-off note, and a status that is true.
