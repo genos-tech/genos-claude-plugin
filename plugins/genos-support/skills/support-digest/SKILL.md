@@ -18,7 +18,7 @@ You get: a one-page digest of the week's customer issues by theme, with counts, 
 4. Call `get_stale_tasks` (`stale_days` 7, `project_id`): escalations that nobody has touched. Call `get_task` for at most 5 open escalations to read their age and what they wait on.
 5. Write at most 35 lines: **Themes** (theme, count, trend vs the last digest if there is one, tasks), **Fixed this week** (links), **Open escalations** (age in days, waiting on what), **Stuck**, **Next week**. Close with "Not checked".
 6. Show it. Ask: "Save as a note, yes/no?" Stop.
-7. After a yes: `create_note` (note_type task, `project_id`; the milestone's backing task as `task_id` if the scope is a milestone) titled "Support digest: <scope> <YYYY-MM-DD>". Say the link as `[#Support digest: <scope>](note:task:<id>)`.
+7. After a yes: `create_note` (note_type task, `project_id`; the milestone's backing task as `task_id` if the scope is a milestone) titled "Support digest: <scope> <YYYY-MM-DD>". Say the link as `[#Support digest: <scope>](note:task:<id>)` when it was saved with a `task_id`. A note saved with `project_id` only has no link: give its title and say it is in that project's notes; never write `note:task:<id>` or the id.
 
 ## Leaves behind
 The digest in the chat and, after a yes, one note. No task changes.

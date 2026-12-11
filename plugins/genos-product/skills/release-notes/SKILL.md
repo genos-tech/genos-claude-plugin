@@ -18,7 +18,7 @@ You get: release notes built from the closed tasks of a milestone, grouped as ne
 4. Write each item in the reader's words: what changed for them, not the internal name. Group as **New**, **Improved**, **Fixed**. Internal chores with no visible effect become one line ("N internal changes"). Link each item to its task (a chip), or give the plain line only for customer-facing text if the person says the note will leave Genos.
 5. Add **Not in this release**: the open tasks, with their status and why. Add **Known limits** only from comments that say so. No dates the data does not hold.
 6. Show the notes. Ask: "Save as a note on <milestone task>, yes/no?" Stop.
-7. After a yes: `create_note` (note_type task, project id, and for a milestone its backing task id as `task_id`) titled "Release notes: <milestone> <YYYY-MM-DD>". Say the link: paste the `link_md` the reply holds (without one: `[#Release notes: <milestone>](note:task:<id>)`). Sending, posting or deploying is the person's step.
+7. After a yes: `create_note` (note_type task, project id, and for a milestone its backing task id as `task_id`) titled "Release notes: <milestone> <YYYY-MM-DD>". Say the link: paste the `link_md` the reply holds (without one: `[#Release notes: <milestone>](note:task:<id>)` for a note saved with a `task_id`). A note saved with `project_id` only (a sprint) has no link: give its title and say it is in that project's notes; never write `note:task:<id>` or the id. Sending, posting or deploying is the person's step.
 
 ## Leaves behind
 The notes in the chat, and after a yes one note on the milestone. No task changes.

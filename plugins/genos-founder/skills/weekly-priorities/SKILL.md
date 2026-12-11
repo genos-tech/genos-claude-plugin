@@ -17,7 +17,7 @@ You get: five priorities for the week with the reason for each, the blockers tha
 4. Load: call `get_workload_distribution` (the `analytics` address). Tool missing: count open, blocked and overdue tasks per assignee from the `list_tasks` rows, and say so. Report counts, never a verdict on a person.
 5. Choose five: work on the critical path of the nearest milestone first, then blockers that hold up others, then overdue High priority, then the person's own waiting items. One line each: what, why now (a date or a blocker), who, link. Add **Stop or defer** (2 items that look important but have no deadline) and **Load** (per person: open, blocked, overdue; flag anyone far above the others).
 6. Show it, at most 30 lines, with "Not checked". Ask: "Save as a note, yes/no? Change a priority first?" Stop.
-7. After a yes: `create_note` (note_type task for a project, `project_id`; else `personal`) titled "Priorities: week of <YYYY-MM-DD>". Say the link as `[#Priorities: week of ...](note:task:<id>)` (`note:personal:<id>` for a personal note). Never change a priority, owner or status from here; offer `/genos-product:reprioritize` for that.
+7. After a yes: `create_note` (note_type task for a project, `project_id`; else `personal`) titled "Priorities: week of <YYYY-MM-DD>". Link a personal note as `[#Priorities: week of ...](note:personal:<id>)`. A note saved with `project_id` only has no link: give its title and say it is in that project's notes; never write `note:task:<id>` or the id. Never change a priority, owner or status from here; offer `/genos-product:reprioritize` for that.
 
 ## Leaves behind
 The priorities in the chat and, after a yes, one note. No task changes.

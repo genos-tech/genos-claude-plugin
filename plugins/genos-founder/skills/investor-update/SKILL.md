@@ -17,7 +17,7 @@ You get: a one-page draft update, built from what closed and the figures you pro
 3. Call `search_workspace` with `updated_after` for "Decision:" notes and for notes about customers or launches in the period, to find what changed and why. Do not take customer names, quotes or personal data from them.
 4. Write the draft, at most 40 lines: **Headline** (one sentence, only what the data supports), **Shipped** (3 to 6 items, each linked and in outcome terms), **Numbers** (the person's figures, with the period), **Next month** (from open milestones, not new promises), **Risks** (what is stuck or late, plainly), **Asks** (leave "[add ask]" if none). Mark every sentence that is not backed by a task, a note or a figure.
 5. Show it. Ask: "Save as a draft note, yes/no?" Stop.
-6. After a yes: `create_note` (note_type task, `project_id`; else `personal`) titled "Investor update DRAFT: <month YYYY-MM>" starting with the line "Draft, not sent". Say the link as `[#Investor update DRAFT: ...](note:task:<id>)`. Remind the person that you did not send or share it.
+6. After a yes: `create_note` (note_type task, `project_id`; else `personal`) titled "Investor update DRAFT: <month YYYY-MM>" starting with the line "Draft, not sent". Link a personal note as `[#Investor update DRAFT: ...](note:personal:<id>)`. A note saved with `project_id` only has no link: give its title and say it is in that project's notes; never write `note:task:<id>` or the id. Remind the person that you did not send or share it.
 
 ## Leaves behind
 The draft in the chat and, after a yes, one draft note. Nothing is sent or shared.
