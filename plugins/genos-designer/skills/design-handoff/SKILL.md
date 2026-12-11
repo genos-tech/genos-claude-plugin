@@ -16,7 +16,7 @@ You get: one handoff note for the design, linked from every build task, with the
 2. Call `search_workspace` for tasks that build it (the feature name, the screen). List them with status; show the ones you would link and ask about any you are unsure of.
 3. Draft the handoff note with `references/handoff-note.md`: what it is for, the screens or states, copy and behaviour that is easy to miss (empty, error, loading, long text, mobile), assets and where they live, what is not designed yet. Mark every open question; never fill a gap with a guess.
 4. Show the note outline (at most 25 lines), the build tasks to link, and the open questions. Ask: "Save the note, link it from these tasks and post the questions, yes/no?" Stop.
-5. After a yes: `create_note` (note_type task, with the project id and the design task) titled "Handoff: <design name>". Then `update_task` with `body_append` on each build task (`### 🎨 Design` and the link `[#Handoff: <name>](note:task:<id>)`; the reply holds only the note id), never `content_text`.
+5. After a yes: `create_note` (note_type task, with the project id and the design task) titled "Handoff: <design name>". Then `update_task` with `body_append` on each build task (`### 🎨 Design` and the `link_md` the reply holds, without one `[#Handoff: <name>](note:task:<id>)`), never `content_text`.
 6. For each open question call `add_comment` on the build task it blocks, written as a question with who can answer it. One comment per task, not one per question.
 7. Say what was created and edited, with links, and which questions are still open.
 

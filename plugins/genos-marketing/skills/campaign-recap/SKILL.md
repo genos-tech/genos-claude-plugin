@@ -17,7 +17,7 @@ You get: a one-page results note on the campaign milestone: numbers against the 
 3. Put each success criterion next to its number: met, missed or "no number given", with the gap. A result with no number is never called good or bad.
 4. Write at most 40 lines: **Goal and result** (table: goal, result, status), **What shipped** (links), **What worked** and **What did not** (each tied to a number or a task), **Change next time** (3 items, each concrete), **Not measured**.
 5. Show it. Ask: "Save as a note on the campaign, yes/no?" Stop.
-6. After a yes: `create_note` (note_type task, `project_id`, the milestone's backing task as `task_id`) titled "Recap: <campaign> <YYYY-MM-DD>". Say the link as `[#Recap: <campaign>](note:task:<id>)` (the reply holds only the note id).
+6. After a yes: `create_note` (note_type task, `project_id`, the milestone's backing task as `task_id`) titled "Recap: <campaign> <YYYY-MM-DD>". Say the link with the `link_md` the reply holds (without one: `[#Recap: <campaign>](note:task:<id>)`).
 
 ## Leaves behind
 The recap in the chat and, after a yes, one note on the campaign. No task changes.

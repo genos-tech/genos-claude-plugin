@@ -1,6 +1,6 @@
 {
   "name": "genos",
-  "version": "0.8.8",
+  "version": "0.8.10",
   "description": "Genos workspace connector (MCP) with seventeen runbooks you call by name (setup, catch-up, wrap-up, weekly review, create a task, plan a project, record a decision, meeting notes, triage, tidy the board, hand-off, HTML page, dashboard page, unread summary, comments waiting on you, conversation summary, conversation summary page) and small suggestion-only hooks. Run /genos:setup once.",
   "author": {
     "name": "Genos"
