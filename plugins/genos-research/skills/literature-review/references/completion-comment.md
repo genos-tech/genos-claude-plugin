@@ -42,26 +42,32 @@ into one paragraph. Write a bold first line, then one list item per label
 
 A status reason with a commit and a test count is not enough: say what was not checked.
 
-## Blocked
+## Waiting: Pending, Blocked, or stopping before Closed
+
+For someone who was not here. All five lines:
 
 ```
-**Blocked on: the API key for the billing sandbox.**
+**Pending: waits for your choice of file size limit.**
 
-- **Tried:** ...
-- **Needed:** someone with admin access.
-- **Next step once unblocked:** re-run the import.
+- **Why:** the import cannot be finished until the largest file size is chosen.
+- **Who:** Sam.
+- **Do this:** reply here with 10 MB (my recommendation: covers the files we have) or 100 MB (needs a queue).
+- **When:** by 2026-03-06; check again 2026-03-07.
+- **Then:** I set the limit and open the pull request; merging it closes this task.
 ```
+
+Change the status first, then post this, so it is the latest comment. A name or date nobody gave you is
+marked "(proposed)". Post a new one when a line stops being true.
 
 ## Status change (always with a reason)
 
 ```
-**Status: Pending.** Done in <pull request link>; waits for the merge, which closes this task.
-**Status: Pending.** Waits for your answer: <the questions, each with a recommendation>.
 **Status: Closed.** Shipped in <link>; nothing is left.
 **Status: Open again.** <why it is not finished>.
 ```
 
-(Pick one. A status change made with `update_task` or `update_tasks_bulk` posts its own reason as a comment.)
+(Pick one. For Pending or Blocked use the Waiting form above. A status change made with `update_task` or
+`update_tasks_bulk` posts its own reason as a one-line comment.)
 
 ## Hand-off (end of a session)
 
@@ -76,3 +82,5 @@ A status reason with a commit and a test count is not enough: say what was not c
 - **Deliverables:** <links>, each marked safe on its own or only after another.
 - **Checked / not checked:** <evidence>; <what was not run>.
 ```
+
+Not Closed after the hand-off: it also has the five Waiting lines.

@@ -12,7 +12,7 @@ students and hiring. Several can apply. Add-ons sit inside the same markers (see
 ## Core block (everyone)
 
 ```text
-<!-- genos-rules:begin v9 (written by /genos:setup; edit freely, setup shows changes before it replaces this block) -->
+<!-- genos-rules:begin v11 (written by /genos:setup; edit freely, setup shows changes before it replaces this block) -->
 ## Genos: where my work is tracked
 A line that names a skill (/genos:...): run that skill first; do its steps by hand only if you do not have it. I track my work in Genos (the Genos tools); none connected: ignore this section.
 
@@ -33,7 +33,15 @@ Where things go
 - Every decision, mine or one you made for me, goes in a note titled "Decision: ..." (/genos:record-decision) with who decided and the date. Each choice in my message is one line, also what I drop or put off ("drop that", "later"), with why and what was considered, my own choices too (none given: "owner gave no reason"). Update the existing note; a reversal marks the old one superseded. A decision kept on a milestone is also linked in a comment on its task.
 
 Statuses and finishing
-- A status must be true: in progress only while someone works on it now; Pending, never Open, while it waits for my answer, look or merge; Closed only when nothing is left and I have seen every choice made in it: before closing, list any still unseen and update the note. Every status change gets a comment saying why.
+- What each status means (a project may use its own names: "About me" maps them, else read `statuses` in list_project_tags):
+  - Open: filed, not yet checked or queued. Ready: checked and queued, nothing missing (no such status in the project: Open).
+  - WIP (in progress): someone works on it now.
+  - Pending: waits for something outside the work (my answer or look, a merge, a date, an outside reply). Never for "not started yet".
+  - Blocked: waits for another task, which is linked as its blocker.
+  - Closed: done. Rejected: will not be done, with who decided and why.
+- Work I gave you that can start now: start it and set WIP; do not leave its new task Open, Ready or Pending. A task nobody works on now is not WIP: Ready when nothing is missing, else Open.
+- A status must be true. Closed only when nothing is left and I have seen every choice made in it: before closing, list any still unseen and update the note. Every status change gets a comment saying why.
+- No task is ghosted. When you set a task Pending or Blocked, or stop while it is not Closed, leave one comment a newcomer can act on, after the status change: (1) why it waits, exactly what is missing; (2) who must act, by name; (3) what exactly they do: the steps or the question, links, options with your recommendation; (4) when: a date or the event, plus a date to check again; (5) what happens next: who resumes and what closes it. Every open task you touch ends with an owner and a next date in its latest comment; update it when that changes. A name or date nobody gave is marked "proposed".
 - After a task changes, check its parent, its milestone and the tasks waiting on it. A parent closes last. End of the day: /genos:wrapup.
 - When you finish, leave one comment: ready or not, each deliverable linked and whether it is safe on its own, the order, what I must do, what is still open. Each finished sub-task gets its own line too: done, how checked, what was not checked.
 - Editing a description or a note replaces the whole body unless you append or replace one passage: read it first.
@@ -100,10 +108,11 @@ Recording my own new work needs no yes, a whole plan included, and neither do th
 ### About me in Genos
 - My main project: <project name>. New tasks go there unless I say otherwise.
 - My work: <role>. Answer in <language>.
+- Statuses in <project> (set the quoted name as `custom_status`): not checked "Open"; start-ready "Ready"; in progress "WIP"; waiting outside "Pending"; waiting on a task "Blocked"; done "Closed"; will not be done "Rejected".
 <!-- genos-about:end -->
 ```
 
 Where the add-ons go in the file: inside the managed block, on the lines just before `genos-rules:end`, so a
 re-run replaces them with the rest. The About me block follows the end marker. Leave out
-a line of About me the person did not confirm. Never put a key, a password or another person's details in
+a line of About me the person did not confirm. The Statuses line is the exception: setup fills it from the project (see the skill), the person is not asked about it. Never put a key, a password or another person's details in
 any of it.

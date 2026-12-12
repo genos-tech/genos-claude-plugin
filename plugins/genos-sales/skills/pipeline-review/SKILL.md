@@ -16,9 +16,9 @@ You get: the deals that need a move, each with a next step and a reason, and the
 2. Call `get_stale_tasks` (`stale_days` 14, `project_id`). Tool missing (it is on the `analytics` address): use `last_progress_at` from the rows and say so.
 3. For each quiet deal, up to 10, call `get_task` and read the last comments, `get_task_history` if the status moved: when was the last contact, what was promised, what is it waiting for?
 4. Decide a next step per deal from what is written: chase (who, about what), close as lost (only if the text says it is lost), wait (until when), or no data. Never decide a deal is lost on silence alone; propose it as a question.
-5. Show a table, at most 25 lines: deal (link), days quiet, last contact, next step, proposed change (due date, priority, status). Overdue and blocked first. Say which deals are assigned to other people.
+5. Show a table, at most 25 lines: deal (link), days quiet, last contact, next step, proposed change (due date, priority, status). Overdue and blocked first. Say which deals are assigned to other people. For each deal you would set Pending or Blocked, show its Waiting comment below the table (`references/completion-comment.md`: why, who, what they do, when, what happens next).
 6. Ask: "Apply these changes, yes/no, or pick numbers?" Stop.
-7. After a yes: one `update_tasks_bulk` with a one-sentence `rationale` per task (a status change posts it as the comment). Re-read one changed task with `get_task` and say what changed, with links. Skip other people's deals unless the person confirmed them.
+7. After a yes: one `update_tasks_bulk` with a one-sentence `rationale` per task (a status change posts it as the comment). A deal set Pending or Blocked also gets the Waiting comment you showed (`add_comment`, after the status change). Re-read one changed task with `get_task` and say what changed, with links. Skip other people's deals unless the person confirmed them.
 
 ## Leaves behind
 The review in the chat; after a yes, due dates, priorities or statuses with their reasons.
