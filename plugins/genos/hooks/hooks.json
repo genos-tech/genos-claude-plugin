@@ -1,5 +1,5 @@
 {
-    "description": "Genos: suggestions only (point Claude at the user's Genos work, link commits and PRs to their task, remind to record). Turn off with GENOS_HOOKS=off.",
+    "description": "Genos: suggestions only (point Claude at the user's Genos work, link commits and PRs to their task, remind to record, and say once a day when a newer plugin version is published). Turn off with GENOS_HOOKS=off.",
     "hooks": {
         "SessionStart": [
             {

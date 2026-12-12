@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Shared helpers for the Genos plugin hooks. Sourced by the hook scripts, never run on its own.
-# Portable on purpose: macOS bash 3.2 and Linux, no jq, no network, no secrets, no associative arrays.
+# Portable on purpose: macOS bash 3.2 and Linux, no jq, no secrets, no associative arrays. The only network
+# call is genos_newer_release (the public release list, at most once a day).
 #
 # Every hook is a SUGGESTION. A hook here never blocks a tool call, never asks a question and never
 # fails the session: each script ends with `exit 0` whatever happens.
@@ -24,10 +25,13 @@ genos_json_string() {
     printf '%s' "$HOOK_INPUT" | sed -n 's/.*"'"$1"'"[[:space:]]*:[[:space:]]*"\([^"]*\)".*/\1/p' | head -n 1
 }
 
-# genos_emit_context <event> <text>: print the JSON that adds <text> to Claude's context.
-# <text> must contain no double quote, backslash or raw newline: write \n for a line break.
+# genos_emit_context <event> <text> [<message>]: print the JSON that adds <text> to Claude's context and,
+# when given, shows <message> to the person. Neither may contain a double quote, backslash or raw newline:
+# write \n for a line break.
 genos_emit_context() {
-    printf '{"hookSpecificOutput":{"hookEventName":"%s","additionalContext":"%s"}}\n' "$1" "$2"
+    local msg=''
+    [ -n "${3:-}" ] && msg="\"systemMessage\":\"$3\","
+    printf '{%s"hookSpecificOutput":{"hookEventName":"%s","additionalContext":"%s"}}\n' "$msg" "$1" "$2"
 }
 
 # A per-session marker file name, so a reminder is not repeated. Empty when there is no session id.
@@ -78,11 +82,16 @@ EOF
     return 0
 }
 
+# genos_plugin_root: the folder of the installed plugin.
+genos_plugin_root() {
+    printf '%s' "${CLAUDE_PLUGIN_ROOT:-$(cd "$(dirname "${BASH_SOURCE[0]}")/.." 2>/dev/null && pwd)}"
+}
+
 # genos_rules_current_version: the rules version this plugin carries, read from its own rules template
 # (the begin marker there). Empty when the template cannot be found.
 genos_rules_current_version() {
     local root t
-    root=${CLAUDE_PLUGIN_ROOT:-$(cd "$(dirname "${BASH_SOURCE[0]}")/.." 2>/dev/null && pwd)}
+    root=$(genos_plugin_root)
     t="$root/skills/setup/references/rules-template.md"
     [ -f "$t" ] || return 0
     sed -n 's/.*genos-rules:begin v\([0-9][0-9]*\).*/\1/p' "$t" 2>/dev/null | head -n 1
@@ -97,6 +106,101 @@ genos_rules_outdated() {
     have=$(genos_rules_installed_version)
     [ -z "$have" ] && return 0
     [ "$have" -lt "$cur" ] 2>/dev/null
+}
+
+# Plugin update notices (MIP-3124). State lives in the plugin's own data directory (CLAUDE_PLUGIN_DATA);
+# without one (an older Claude Code, or a folder that cannot be written) both notices stay silent.
+GENOS_RELEASE_URL=https://api.github.com/repos/genos-tech/genos-claude-plugin/releases/latest
+
+# genos_is_version <text>: digits and dots only (1.2 to 1.2.3.4). Only such text is ever printed.
+genos_is_version() {
+    local re='^[0-9]{1,6}(\.[0-9]{1,6}){1,3}$'
+    [[ $1 =~ $re ]]
+}
+
+# genos_version_gt <a> <b>: succeeds when version a is higher than b, part by part as numbers.
+genos_version_gt() {
+    local i x y
+    local -a a b
+    IFS=. read -r -a a <<<"$1"
+    IFS=. read -r -a b <<<"$2"
+    for i in 0 1 2 3; do
+        x=${a[i]:-0}
+        y=${b[i]:-0}
+        ((10#$x > 10#$y)) && return 0
+        ((10#$x < 10#$y)) && return 1
+    done
+    return 1
+}
+
+# genos_plugin_version: the version in this plugin's manifest, or nothing.
+genos_plugin_version() {
+    local v
+    v=$(sed -n 's/.*"version"[[:space:]]*:[[:space:]]*"\([^"]*\)".*/\1/p' "$(genos_plugin_root)/.claude-plugin/plugin.json" 2>/dev/null | head -n 1)
+    genos_is_version "$v" && printf '%s' "$v"
+}
+
+# genos_data_dir: the plugin's data directory, created if needed; fails when there is none.
+genos_data_dir() {
+    [ -n "${CLAUDE_PLUGIN_DATA:-}" ] && mkdir -p "$CLAUDE_PLUGIN_DATA" 2>/dev/null && printf '%s' "$CLAUDE_PLUGIN_DATA"
+}
+
+# genos_skill_names: the skills this plugin carries, on one line.
+genos_skill_names() {
+    local d n out=''
+    for d in "$(genos_plugin_root)"/skills/*/; do
+        [ -f "$d/SKILL.md" ] || continue
+        n=$(basename "$d")
+        case "$n" in *[!a-z0-9-]*) continue ;; esac
+        out="$out $n"
+    done
+    printf '%s' "${out# }"
+}
+
+# genos_updated_line: one line, once, after the plugin changed to a higher version, naming the skills that
+# were not there before. Silent on the first run (nothing to compare with). The highest version seen is
+# kept: a session that still runs an older copy (until /reload-plugins) says and changes nothing.
+genos_updated_line() {
+    local dir cur had='' known='' now s new=''
+    cur=$(genos_plugin_version) && dir=$(genos_data_dir) || return 0
+    { IFS= read -r had; IFS= read -r known; } 2>/dev/null <"$dir/seen"
+    genos_is_version "$had" || had=''
+    [ -n "$had" ] && ! genos_version_gt "$cur" "$had" && return 0
+    now=$(genos_skill_names)
+    # Remember first: when that fails, say nothing rather than say it at every session.
+    { printf '%s\n%s\n' "$cur" "$now" >"$dir/seen"; } 2>/dev/null || return 0
+    [ -n "$had" ] || return 0
+    for s in $now; do
+        case " $known " in *" $s "*) ;; *) new="$new, /genos:$s" ;; esac
+    done
+    [ -n "$new" ] && new=" New: ${new#, }."
+    printf 'Genos plugin updated from %s to %s.%s' "$had" "$cur" "$new"
+}
+
+# genos_newer_release: at most once a day, read the latest plugin version from the public release list and
+# print one line when it is higher than the installed one. Only the address is requested: no Genos data, no
+# account, no version of yours. Silent on every failure; a failed try also counts for the day. Not asked when
+# Claude Code's nonessential traffic is turned off.
+genos_newer_release() {
+    local dir cur now last='' latest seen=''
+    [ -z "${CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC:-}" ] || return 0
+    cur=$(genos_plugin_version) && dir=$(genos_data_dir) || return 0
+    # A newer copy already ran here: compare with that one (this session still runs the older path).
+    { IFS= read -r seen; } 2>/dev/null <"$dir/seen"
+    genos_is_version "$seen" && genos_version_gt "$seen" "$cur" && cur=$seen
+    command -v curl >/dev/null 2>&1 || return 0
+    now=$(date +%s 2>/dev/null)
+    case "$now" in '' | *[!0-9]*) return 0 ;; esac
+    { IFS= read -r last; } 2>/dev/null <"$dir/update-check"
+    case "$last" in '' | *[!0-9]*) last=0 ;; esac
+    [ $((now - 10#$last)) -ge 0 ] && [ $((now - 10#$last)) -lt 86400 ] && return 0
+    { printf '%s\n' "$now" >"$dir/update-check"; } 2>/dev/null || return 0
+    # -q first: the person's curlrc is not read, so nothing of theirs is added to the request.
+    latest=$(curl -q -fsS --max-time 1.5 -A genos-plugin "$GENOS_RELEASE_URL" 2>/dev/null | head -c 200000 |
+        grep -Eo '"tag_name"[[:space:]]*:[[:space:]]*"v?[0-9.]+"' | head -n 1 |
+        sed 's/.*"v\{0,1\}\([0-9.]*\)"$/\1/')
+    genos_is_version "$latest" && genos_version_gt "$latest" "$cur" || return 0
+    printf 'Genos plugin %s is available (you have %s). Update: /plugin -> Installed -> genos -> Update now (or turn on auto-update), then run /genos:sync.' "$latest" "$cur"
 }
 
 # Where a command starts: the beginning, after ; & | ( or a new line (`\n` in the JSON text), then any
