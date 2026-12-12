@@ -38,17 +38,65 @@ genos_marker() {
     printf '%s/genos-claude-hooks-%s.%s' "${TMPDIR:-/tmp}" "$sid" "$1"
 }
 
-# genos_rules_installed: succeeds when a Genos rules block (marker "genos-rules:begin", written by
-# /genos:setup) is in one of the memory files Claude Code reads. Local files only, no network.
-genos_rules_installed() {
+# genos_rules_files: print the memory files Claude Code reads that may hold the Genos block, one per line.
+genos_rules_files() {
     local cfg proj f
     cfg=${CLAUDE_CONFIG_DIR:-$HOME/.claude}
     proj=${CLAUDE_PROJECT_DIR:-.}
     for f in "$cfg"/rules/genos*.md "$cfg/CLAUDE.md" "$proj/CLAUDE.md" "$proj"/.claude/rules/genos*.md "$proj/CLAUDE.local.md"; do
-        [ -f "$f" ] || continue
-        grep -q -F 'genos-rules:begin' "$f" 2>/dev/null && return 0
+        [ -f "$f" ] && printf '%s\n' "$f"
     done
+    return 0
+}
+
+# genos_rules_installed: succeeds when a Genos rules block (marker "genos-rules:begin", written by
+# /genos:setup or /genos:sync) is in one of the memory files Claude Code reads. Local files only, no network.
+genos_rules_installed() {
+    local f
+    while IFS= read -r f; do
+        [ -n "$f" ] || continue
+        grep -q -F 'genos-rules:begin' "$f" 2>/dev/null && return 0
+    done <<EOF
+$(genos_rules_files)
+EOF
     return 1
+}
+
+# genos_rules_installed_version: the number N of the first "genos-rules:begin vN" found (empty when the marker
+# has no version, which counts as old).
+genos_rules_installed_version() {
+    local f v
+    while IFS= read -r f; do
+        [ -n "$f" ] || continue
+        grep -q -F 'genos-rules:begin' "$f" 2>/dev/null || continue
+        v=$(sed -n 's/.*genos-rules:begin v\([0-9][0-9]*\).*/\1/p' "$f" 2>/dev/null | head -n 1)
+        printf '%s' "$v"
+        return 0
+    done <<EOF
+$(genos_rules_files)
+EOF
+    return 0
+}
+
+# genos_rules_current_version: the rules version this plugin carries, read from its own rules template
+# (the begin marker there). Empty when the template cannot be found.
+genos_rules_current_version() {
+    local root t
+    root=${CLAUDE_PLUGIN_ROOT:-$(cd "$(dirname "${BASH_SOURCE[0]}")/.." 2>/dev/null && pwd)}
+    t="$root/skills/setup/references/rules-template.md"
+    [ -f "$t" ] || return 0
+    sed -n 's/.*genos-rules:begin v\([0-9][0-9]*\).*/\1/p' "$t" 2>/dev/null | head -n 1
+}
+
+# genos_rules_outdated: succeeds when a block is installed and its version is lower than the plugin's
+# (or has no version). Fails when current, newer, or the plugin's version is unknown: never a false alarm.
+genos_rules_outdated() {
+    local have cur
+    cur=$(genos_rules_current_version)
+    [ -n "$cur" ] || return 1
+    have=$(genos_rules_installed_version)
+    [ -z "$have" ] && return 0
+    [ "$have" -lt "$cur" ] 2>/dev/null
 }
 
 # Where a command starts: the beginning, after ; & | ( or a new line (`\n` in the JSON text), then any

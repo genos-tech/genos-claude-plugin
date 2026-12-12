@@ -6,10 +6,15 @@
 genos_hooks_off && exit 0
 genos_read_input
 
-# Once /genos:setup has written the rules block to a memory file, Claude already has these rules: do not repeat
+# Once /genos:setup (or /genos:sync) has written the rules block to a memory file, Claude already has these rules: do not repeat
 # them. One line stays, because Genos tools that are only listed by name were read as not connected (MIP-2668).
 if genos_rules_installed; then
-    genos_emit_context SessionStart "Genos tools may be listed only by name (deferred); load them (ToolSearch) before deciding Genos is not connected, and when given work, start from its Genos task."
+    if genos_rules_outdated; then
+        # The block is older than this plugin's rules: say so, in one extra line.
+        genos_emit_context SessionStart "Genos tools may be listed only by name (deferred); load them (ToolSearch) before deciding Genos is not connected, and when given work, start from its Genos task.\nGenos rules are out of date: tell the user once to run /genos:sync."
+    else
+        genos_emit_context SessionStart "Genos tools may be listed only by name (deferred); load them (ToolSearch) before deciding Genos is not connected, and when given work, start from its Genos task."
+    fi
     exit 0
 fi
 
