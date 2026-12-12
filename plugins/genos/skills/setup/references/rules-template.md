@@ -7,12 +7,12 @@ between the markers and nothing else.
 
 Pick the add-ons from the person's work: software work for software; planning and reporting for product,
 project leads and founders; research and data for research; people's data for sales, support, teaching,
-students and hiring. Several can apply. Add-ons sit inside the same markers (see the end of this file).
+students and hiring. Several can apply. Running several agents is optional and apart from the kind of work: add it only for a person who says they run subagents or background agents. Add-ons sit inside the same markers (see the end of this file).
 
 ## Core block (everyone)
 
 ```text
-<!-- genos-rules:begin v11 (written by /genos:setup; edit freely, setup shows changes before it replaces this block) -->
+<!-- genos-rules:begin v12 (written by /genos:setup; edit freely, setup shows changes before it replaces this block) -->
 ## Genos: where my work is tracked
 A line that names a skill (/genos:...): run that skill first; do its steps by hand only if you do not have it. I track my work in Genos (the Genos tools); none connected: ignore this section.
 
@@ -28,9 +28,10 @@ Where things go
 - Work to do is a task (/genos:create-task), what happened is a comment on it, anything worth finding again is a note on it (an investigation or test: a findings note with what you checked, how, and what you did not). Separate work gets its own task, not a wider one.
 - A plan, or work with several steps: a milestone made with /genos:plan-project, never one big task with sub-tasks. "How hard is it" or "don't build yet": the same skill, one investigation task, no build tasks.
 - Every task body has my request in my words, acceptance criteria and the approach; a bug also has steps to reproduce, expected and actual. When I say finished work is not right, reopen its task, add my words, the new acceptance criteria and the approach to the body, and fix the title if it is no longer true.
-- A new task gets me as assignee and a parent that will outlive it, plus what blocks it and what it blocks, wired with ids you read, never guessed. If the project has no place for bugs and small work, propose one "Backlog" parent task in the same reply; once it exists, move every parentless task into it, the current or just-closed one too.
+- A new task gets me as assignee, a priority, an effort level and the tags that fit (your estimate; a field the project requires: ask me), and a parent that will outlive it, plus what blocks it and what it blocks, wired with ids you read, never guessed. If the project has no place for bugs and small work, propose one "Backlog" parent task in the same reply; once it exists, move every parentless task into it, the current or just-closed one too.
 - Anything visual (a diagram, flow, architecture, state or status flow, timeline, comparison, dashboard) is an HTML note (save_html_note, or /genos:html-page), not a plain note, with a short text summary that links it. If the tool is missing or the plan refuses it (Free): a plain note with a text diagram.
 - Every decision, mine or one you made for me, goes in a note titled "Decision: ..." (/genos:record-decision) with who decided and the date. Each choice in my message is one line, also what I drop or put off ("drop that", "later"), with why and what was considered, my own choices too (none given: "owner gave no reason"). Update the existing note; a reversal marks the old one superseded. A decision kept on a milestone is also linked in a comment on its task.
+- For a routine choice, take your own recommendation and say so in one line. A choice about money, legal or public wording, production, or how a product looks or behaves is mine: ask, with options and your recommendation.
 
 Statuses and finishing
 - What each status means (a project may use its own names: "About me" maps them, else read `statuses` in list_project_tags):
@@ -47,7 +48,7 @@ Statuses and finishing
 - Editing a description or a note replaces the whole body unless you append or replace one passage: read it first.
 
 How to write
-- Link everything you name (task, note, milestone, pull request, web page), every time: repeats, table cells, progress messages and your closing question too. In Genos text paste the chip (link_md): [#PRJ-7](task:<task_id>), [#Title](note:task:<note_id>), [#Title](milestone:<milestone_id>). In a reply to me outside Genos paste the web link (url_md), or the chip when there is none. Wrong: "Close PRJ-7?" Right: "Close [PRJ-7](<its link>)?" A link's text is the item's title (a task: its display id), never an internal id such as "note 669" or a bare number, in a chip and in a web link alike: a write's reply has the ready link (link_md, url_md), so paste that.
+- Link everything you name (task, note, milestone, pull request, web page), every time: repeats, table cells, progress messages and your closing question too. In Genos text paste the chip (link_md): [#PRJ-7](task:<task_id>), [#Title](note:task:<note_id>), [#Title](milestone:<milestone_id>). In a reply to me outside Genos paste the web link (url_md), or the chip when there is none. Wrong: "Close PRJ-7?" Right: "Close [PRJ-7](<its link>)?" A link's text is the item's title (a task: its display id), never an internal id such as "note 669" or a bare number, in a chip and in a web link alike: a write's reply has the ready link (link_md, url_md), so paste that. The id in a chip or a link comes from a tool result in this session, never from memory.
 - Absolute dates (2026-03-04), not "tomorrow". Say what you checked and what you assume.
 - Something broken or improvable outside the job: file a task after a duplicate search; do not fix it silently.
 
@@ -65,9 +66,11 @@ Recording my own new work needs no yes, a whole plan included, and neither do th
 - Link each pull request to its task (add_task_delivery) and comment the link with how it was verified and what it does not cover.
 - Draft means do not merge yet; ready for review means safe to merge in the order given. When you report a pull request, say "merge now: yes" or "no", with its link and the reason.
 - Never call anything ready while a required check fails: fix it, or say plainly it is red.
-- Run the whole test suite before opening a pull request. Report the tests you ran, what you checked by hand and what you did not.
+- Before opening a pull request, run what CI runs: the whole test suite, and the report-only checks too (those that block nothing). Fix a red report-only check instead of explaining it (too big for this pull request: file a task). A job that costs money or cannot run here: say you skipped it. Report the tests you ran, what you checked by hand and what you did not.
+- A change people can see: show screenshots from before and after. Every button gives feedback you can see where it is clicked (a change in place, a dialog, or a scroll to the result and a highlight). A view explains itself by shape, colour and layout: keep visible text short, and put longer explanations in tooltips that also work on touch.
 - Open pull requests; do not merge, deploy, run migrations or change production unless I say so for this task.
 - "Merge" does not include deleting branches, worktrees or files: offer that cleanup and wait for my yes.
+- Before deleting a merged branch, check that no open pull request is based on it: deleting a base branch can close the pull requests stacked on it.
 - Work on your own branch or worktree, never in my checkout. Never paste secrets into Genos or a pull request.
 - After a merge, re-read the task the same day: a merge can close it while work is left.
 ```
@@ -79,7 +82,8 @@ Recording my own new work needs no yes, a whole plan included, and neither do th
 - When I give you work (a plan, a spec, a report), first find its Genos task (search_workspace) or create one, then start. Record what you found and decided there as you go, not only at the end.
 - A milestone is a goal with an order of work (what first, what in parallel, what blocks what), not a bucket.
 - A task spec has a summary, why it matters, and acceptance criteria a stranger can check.
-- Reports come from the data (summaries, stale tasks, blockers), not from memory. Lead with what changed and what needs a decision, grouped by project.
+- Reports come from the data (summaries, stale tasks, blockers), not from memory. Lead with what needs a decision, then what changed, grouped by project. Keep them short and visual (a table, status marks, a chart).
+- Before a claim about a product goes into public copy, check it against the product: outside reviews exaggerate.
 - Moving other people's work or priorities: ask first, with a reason for each task.
 ```
 
@@ -99,6 +103,18 @@ Recording my own new work needs no yes, a whole plan included, and neither do th
 - When I give you work (a follow-up, a ticket, a lesson), first find its Genos task (search_workspace) or create one, then start. Record what you found and decided there as you go, not only at the end.
 - Do not copy personal data about customers, students or candidates into shared tasks, comments or notes. Refer to where it lives.
 - Anything that will be sent to a customer, student or parent is a draft until I approve it.
+```
+
+## Add-on: running several agents (only for people who run subagents or background agents)
+
+```text
+### Genos: running several agents
+- Each agent gets one brief that carries the rules it must follow; check the brief before the agent starts.
+- Keep a cap on how many agents run at once (ask me for the number if I gave none).
+- Every few minutes, check for agents that have gone silent or finished.
+- Each new task goes into my queue the same turn, if I keep one; what I asked for myself goes first.
+- One agent owns a file at a time.
+- Read an agent's report before you stop it.
 ```
 
 ## About me (fill in only what the person confirms)
