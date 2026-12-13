@@ -4,7 +4,7 @@ name: release
 # .github/workflows/release.yml of this repo (MIP-2093). Edit it in genos-docs, not here.
 #
 # On a version tag such as v0.5.1 it builds one zip per plugin (every folder under plugins/) for
-# claude.ai and Claude Desktop (Customize -> Plugins -> upload) and attaches all of them to the GitHub release.
+# claude.ai and Claude Desktop (Plugins -> Add -> Upload plugin) and attaches all of them to the GitHub release.
 # If the release already exists (created by hand first) the zips are uploaded over it (--clobber) instead of failing.
 # The tag must equal the genos plugin's version; the role packs carry their own version (see
 # scripts/plugin_release_zips.sh).
