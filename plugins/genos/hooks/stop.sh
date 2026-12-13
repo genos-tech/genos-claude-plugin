@@ -12,13 +12,21 @@ printf '%s' "$HOOK_INPUT" | grep -Eq '"stop_hook_active"[[:space:]]*:[[:space:]]
 transcript=$(genos_json_string transcript_path)
 [ -n "$transcript" ] && [ -r "$transcript" ] || exit 0
 
-# Work done so far, counted from the transcript's tool calls: commits and PR creations, and Genos writes.
+# A subagent's calls are not in the main transcript: each has its own file in <session>/subagents/ (a
+# workflow's agents one folder deeper). Its commits and Genos writes are this session's work too.
+genos_session_lines() {
+    cat "$transcript" 2>/dev/null
+    local subagents=${transcript%.jsonl}/subagents
+    [ -d "$subagents" ] && find "$subagents" -type f -name 'agent-*.jsonl' -exec cat {} + 2>/dev/null
+}
+
+# Work done so far, counted from the transcripts' tool calls: commits and PR creations, and Genos writes.
 # A read (get_*, list_*, search_*, run_skill) is not work: a catch-up leaves nothing to comment on.
 # Only a Bash call's command is read, and only where it runs something: `grep "git commit" .` or a
 # description that mentions it is not work.
-work=$(grep -E '"name"[[:space:]]*:[[:space:]]*"Bash"' "$transcript" 2>/dev/null |
+work=$(genos_session_lines | grep -E '"name"[[:space:]]*:[[:space:]]*"Bash"' |
     genos_commands | grep -Ec "$GENOS_RE_PR_CREATE|$GENOS_RE_COMMIT" || true)
-genos=$(grep -Ec "$GENOS_RE_WRITE_CALL" "$transcript" 2>/dev/null || true)
+genos=$(genos_session_lines | grep -Ec "$GENOS_RE_WRITE_CALL" || true)
 work=${work:-0}
 genos=${genos:-0}
 total=$((work + genos))
