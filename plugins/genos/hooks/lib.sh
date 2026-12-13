@@ -217,3 +217,9 @@ genos_commands() {
     grep -Eo '"command"[[:space:]]*:[[:space:]]*"([^"\\]|\\.)*"' |
         sed 's/^"command"[[:space:]]*:[[:space:]]*"//; s/"$//'
 }
+
+# Only a tool_use block is a call: a loaded tool schema also has "name":"mcp__...create_task".
+# A tool call that changes something in Genos, by the verb its name starts with. Every write tool of the
+# Genos server starts with one of these and no read tool does. A new write verb must be added here.
+genos_write_verbs='create|update|add|edit|save|manage|assign|delete|remove|restore|comment_on|reply_to|resolve|approve|decline|favorite|set|tune|forget|run_my'
+GENOS_RE_WRITE_CALL='"type"[[:space:]]*:[[:space:]]*"tool_use"[[:space:]]*,[[:space:]]*("id"[[:space:]]*:[[:space:]]*"[^"]*"[[:space:]]*,[[:space:]]*)?"name"[[:space:]]*:[[:space:]]*"mcp__[^"]*[Gg]enos[^"]*__('"$genos_write_verbs"')_[a-z0-9_]*"'

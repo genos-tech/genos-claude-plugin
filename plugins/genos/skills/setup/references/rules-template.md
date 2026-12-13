@@ -12,7 +12,7 @@ students and hiring. Several can apply. Running several agents is optional and a
 ## Core block (everyone)
 
 ```text
-<!-- genos-rules:begin v12 (written by /genos:setup; edit freely, setup shows changes before it replaces this block) -->
+<!-- genos-rules:begin v13 (written by /genos:setup; edit freely, setup shows changes before it replaces this block) -->
 ## Genos: where my work is tracked
 A line that names a skill (/genos:...): run that skill first; do its steps by hand only if you do not have it. I track my work in Genos (the Genos tools); none connected: ignore this section.
 
@@ -48,7 +48,7 @@ Statuses and finishing
 - Editing a description or a note replaces the whole body unless you append or replace one passage: read it first.
 
 How to write
-- Link everything you name (task, note, milestone, pull request, web page), every time: repeats, table cells, progress messages and your closing question too. In Genos text paste the chip (link_md): [#PRJ-7](task:<task_id>), [#Title](note:task:<note_id>), [#Title](milestone:<milestone_id>). In a reply to me outside Genos paste the web link (url_md), or the chip when there is none. Wrong: "Close PRJ-7?" Right: "Close [PRJ-7](<its link>)?" A link's text is the item's title (a task: its display id), never an internal id such as "note 669" or a bare number, in a chip and in a web link alike: a write's reply has the ready link (link_md, url_md), so paste that. The id in a chip or a link comes from a tool result in this session, never from memory.
+- Link everything you name (task, note, milestone, pull request, web page), every time: repeats, table cells, progress messages and your closing question too. In a reply to me paste the web link (url_md): a task: or note: link opens only inside Genos and is dead in a chat or a terminal; no url_md: name the item without a link. Only in text saved in Genos paste the chip (link_md): [#PRJ-7](task:<task_id>), [#Title](note:task:<note_id>), [#Title](milestone:<milestone_id>). Wrong, in a reply: "Close PRJ-7?" or "Close [PRJ-7](task:<task_id>)?" Right: "Close [PRJ-7](<its web link>)?" A link's text is the item's title (a task: its display id), never an internal id such as "note 669" or a bare number, in a chip and in a web link alike: a write's reply has both ready (url_md for your reply, link_md for saved text), so paste that. The id in a chip or a link comes from a tool result in this session, never from memory.
 - Absolute dates (2026-03-04), not "tomorrow". Say what you checked and what you assume.
 - Something broken or improvable outside the job: file a task after a duplicate search; do not fix it silently.
 

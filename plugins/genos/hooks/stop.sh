@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Stop: when the session used Genos tools or made commits, remind (once per new piece of work) to leave
+# Stop: when the session wrote to Genos or made commits, remind (once per new piece of work) to leave
 # the completion comment and keep statuses true. A reminder only: it never blocks the stop, and it stays
 # silent when stop_hook_active is set (a stop hook already forced a continuation), so it cannot loop.
 . "$(dirname "$0")/lib.sh" 2>/dev/null || exit 0
@@ -12,12 +12,13 @@ printf '%s' "$HOOK_INPUT" | grep -Eq '"stop_hook_active"[[:space:]]*:[[:space:]]
 transcript=$(genos_json_string transcript_path)
 [ -n "$transcript" ] && [ -r "$transcript" ] || exit 0
 
-# Work done so far, counted from the transcript's tool calls: commits and PR creations, and Genos calls.
+# Work done so far, counted from the transcript's tool calls: commits and PR creations, and Genos writes.
+# A read (get_*, list_*, search_*, run_skill) is not work: a catch-up leaves nothing to comment on.
 # Only a Bash call's command is read, and only where it runs something: `grep "git commit" .` or a
 # description that mentions it is not work.
 work=$(grep -E '"name"[[:space:]]*:[[:space:]]*"Bash"' "$transcript" 2>/dev/null |
     genos_commands | grep -Ec "$GENOS_RE_PR_CREATE|$GENOS_RE_COMMIT" || true)
-genos=$(grep -Ec '"name"[[:space:]]*:[[:space:]]*"mcp__[^"]*[Gg]enos[^"]*"' "$transcript" 2>/dev/null || true)
+genos=$(grep -Ec "$GENOS_RE_WRITE_CALL" "$transcript" 2>/dev/null || true)
 work=${work:-0}
 genos=${genos:-0}
 total=$((work + genos))
