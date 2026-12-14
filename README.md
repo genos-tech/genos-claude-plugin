@@ -8,7 +8,8 @@ Connect Claude to your Genos workspace and teach it how to work there. The plugi
 - **Skills you can call by name.** `/genos:setup` (run it once), `/genos:catchup`, `/genos:wrapup`,
   `/genos:weekly-review`, `/genos:create-task`, `/genos:plan-project`, `/genos:record-decision`,
   `/genos:meeting-notes`, `/genos:triage`, `/genos:tidy-board`, `/genos:handoff`, `/genos:html-page`,
-  `/genos:dashboard-page`, `/genos:unread-summary` and `/genos:comments-waiting-on-me`.
+  `/genos:dashboard-page`, `/genos:unread-summary`, `/genos:comments-waiting-on-me`, `/genos:write-summary`,
+  `/genos:write-html-summary` and `/genos:sync` (after a plugin update).
 - **Three small hooks** (Claude Code) that only suggest keeping your work in Genos. Set `GENOS_HOOKS=off` to turn
   them off.
 
@@ -39,11 +40,15 @@ To try a local copy instead, clone this repository and run `claude --plugin-dir 
 
 ## Install in claude.ai or Claude Desktop
 
-1. Download `genos-claude-plugin.zip` from the [latest release](https://github.com/genos-tech/genos-claude-plugin/releases/latest).
-2. In claude.ai open **Customize → Plugins**, choose **Add**, and upload the zip. Claude Desktop has the same
-   screen under its own **Customize** settings.
-3. Open the plugin's **Connectors** tab and choose **Genos**. Sign in and allow access on the Genos consent page.
-4. Ask Claude to set up Genos (the `setup` skill).
+1. Add the [Genos plugin from Claude's directory](https://claude.ai/customize/plugins/id/b148d850-07a6-453e-9d75-ac961d86c1fa%40anthropic-plugin-directory?via=directory). That is the directory's edition of this plugin: seventeen
+   skills, no hooks, and its setup writes no files.
+2. Open the plugin's **Connectors** tab: **Connected** means there is nothing more to do; otherwise connect Genos there,
+   sign in and allow access on the Genos consent page.
+3. Ask Claude to set up Genos (the `setup` skill).
+
+If you cannot add it from the directory, download `genos-claude-plugin.zip` from the
+[latest release](https://github.com/genos-tech/genos-claude-plugin/releases/latest) instead and upload it under
+**Plugins** (or **Customize**, then **Plugins**): **Add**, then **Upload plugin**. Use one or the other, not both.
 
 Each role pack has its own zip on the same release page.
 
@@ -68,16 +73,21 @@ server, which runs the request with your permissions. The plugin stores no data 
 disconnect a connected app at any time under **Settings → Developer → Connected apps** in Genos; disconnecting
 revokes that app's access to your account. See the Genos privacy policy at <https://genosai.dev/privacy>.
 
+In Claude Code, a plugin installed from this marketplace also asks GitHub (`api.github.com`), at most once a day,
+whether a newer version is published. It carries no Genos data, no account and no version of yours; GitHub sees your
+IP address, as for any web request. `GENOS_HOOKS=off` or `CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC` turns it off.
+
 ## Updates
 
 Update the plugin from the marketplace (`/plugin marketplace update genos`), or install a newer zip from the
-releases page. Each release is tagged with its version.
+releases page. The directory's edition updates by itself. Each release is tagged with its version.
 
 ## Repository layout
 
 | Path | What it is |
 | --- | --- |
 | `.claude-plugin/marketplace.json` | The marketplace that lists the plugins |
+| `directory/genos` | The edition listed in Claude's plugin directory |
 | `plugins/genos/` | The main plugin: manifest, connector address, skills, hooks |
 | `plugins/genos-<role>/` | The role packs: skills only |
 | `*-plugin.zip` | Built by the release workflow on each version tag; not stored in the repository |
