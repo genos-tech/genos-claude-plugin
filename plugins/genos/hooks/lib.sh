@@ -177,13 +177,22 @@ genos_updated_line() {
     printf 'Genos plugin updated from %s to %s.%s' "$had" "$cur" "$new"
 }
 
-# genos_newer_release: at most once a day, read the latest plugin version from the public release list and
-# print one line when it is higher than the installed one. Only the address is requested: no Genos data, no
+# genos_own_marketplace: succeeds when the plugin was installed from its own marketplace
+# (.../<marketplace>/<plugin>/<version> = .../genos/genos/<version>). Anthropic's directory and other catalogs
+# release on their own schedule, so a newer version on our release list is not one the person can install there.
+genos_own_marketplace() {
+    case "$(genos_plugin_root)" in */genos/genos/*) return 0 ;; esac
+    return 1
+}
+
+# genos_newer_release: at most once a day, and only for a copy from our own marketplace, read the latest plugin
+# version from the public release list and print one line when it is higher than the installed one. Only the address is requested: no Genos data, no
 # account, no version of yours. Silent on every failure; a failed try also counts for the day. Not asked when
 # Claude Code's nonessential traffic is turned off.
 genos_newer_release() {
     local dir cur now last='' latest seen=''
     [ -z "${CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC:-}" ] || return 0
+    genos_own_marketplace || return 0
     cur=$(genos_plugin_version) && dir=$(genos_data_dir) || return 0
     # A newer copy already ran here: compare with that one (this session still runs the older path).
     { IFS= read -r seen; } 2>/dev/null <"$dir/seen"

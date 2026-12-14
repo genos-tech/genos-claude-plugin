@@ -1,0 +1,85 @@
+# Genos for Claude
+
+Genos is a workspace for your team's chat, tasks and notes. This plugin connects Claude to your Genos workspace and
+gives it eighteen skills for working there, so plans, decisions and progress are written down while you work.
+
+## What is in the plugin
+
+- **The Genos connector.** Claude reads and changes your Genos tasks, milestones, notes and comments through the Genos
+  MCP server at `https://api.genosai.dev/api/public/v1/mcp/core`. You sign in with your own Genos account, and Claude
+  can do only what that account can already do. The plugin contains no API key or token.
+- **Eighteen skills:**
+  - Start here: `/genos:setup` (once), `/genos:sync` (after a plugin update)
+  - Your day: `/genos:catchup`, `/genos:wrapup`, `/genos:weekly-review`, `/genos:triage`, `/genos:unread-summary`,
+    `/genos:comments-waiting-on-me`
+  - Plans and tasks: `/genos:plan-project`, `/genos:create-task`, `/genos:tidy-board`, `/genos:handoff`
+  - Writing things down: `/genos:record-decision`, `/genos:meeting-notes`, `/genos:write-summary`,
+    `/genos:write-html-summary`, `/genos:html-page`, `/genos:dashboard-page`
+- **Three small hooks** for Claude Code. They only suggest; they never block you or Claude.
+
+## What you need
+
+A Genos account on a plan that includes the connector: **Core or above**. The first month of Core is free for new
+users. Sign up at <https://genosai.dev>.
+
+## Install
+
+If you are reading this in Claude's plugin directory, add the plugin there. In Claude Code you can also install it from
+our own marketplace, in one step:
+
+```
+/plugin install genos --marketplace genos-tech/genos-claude-plugin
+```
+
+## First steps
+
+1. Connect Genos and sign in. Genos shows its own approval page, which names the app and the permissions it asks for.
+   In Claude Code, run `/mcp`, choose **genos** and sign in.
+2. Run `/genos:setup`. It checks the connection, shows you the Genos working rules, and writes them to the memory file
+   you choose, only after your yes.
+3. Ask for something: "Catch me up on my Genos tasks", or "Plan the website launch in Genos".
+
+## What runs on your computer
+
+The hooks are short `bash` scripts in `hooks/`. They run only in Claude Code.
+
+| When | What it reads | What it does |
+| --- | --- | --- |
+| A session starts | Your Claude memory files, only to see whether the Genos rules are there and which version | Adds a short note to Claude's context: use the Genos tools when they are connected. After a plugin update, shows you one line with what is new |
+| After `git commit` or `gh pr create` | The command that ran, not its output | Suggests linking the work to its Genos task |
+| Claude finishes a turn | This session's transcript on your computer, only to count commits, pull requests and changes made in Genos | Reminds you to leave a completion comment on the task |
+
+What the hooks read stays on your computer. Turn them all off with `GENOS_HOOKS=off`, in your shell or in the `env` block
+of `~/.claude/settings.json`.
+
+The plugin keeps three facts in its own data folder: the plugin version you last ran, the names of its skills, and the
+time of the last version check. It also writes a small counter file to your temporary folder, so the reminder is not
+repeated.
+
+## What it sends, and where
+
+- **To Genos** (`api.genosai.dev`): when Claude uses a Genos tool, your request and the data that request needs. Genos
+  runs it with your own permissions.
+- **To GitHub** (`api.github.com`): only if you installed the plugin from our own marketplace
+  (`genos-tech/genos-claude-plugin`), one request a day to read the latest version number. It carries no Genos data, no
+  account and no version of yours; GitHub sees your IP address, as for any web request. `GENOS_HOOKS=off` or
+  `CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC` turns it off. Installed from anywhere else, the plugin does not make this
+  request.
+
+Nothing else is sent anywhere.
+
+## Good to know
+
+Genos does not show a confirmation card for changes made through this connector. The skills tell Claude to ask you
+before a change that cannot be undone or that touches other people, so check what Claude is about to do. Genos marks
+each change with the app it came through. Review or disconnect an app at any time in Genos, under
+**Settings → Developer → Connected apps**.
+
+## Privacy, help and source
+
+- Privacy policy: <https://genosai.dev/privacy>
+- Terms: <https://genosai.dev/terms>
+- Help: <https://genosai.dev/support>
+- Source and releases: <https://github.com/genos-tech/genos-claude-plugin>
+
+MIT license.
