@@ -24,19 +24,23 @@ users. Sign up at <https://genosai.dev>.
 
 ## Install
 
-If you are reading this in Claude's plugin directory, add the plugin there. In Claude Code you can also install it from
-our own marketplace, in one step:
+In Claude Code, install it from our own marketplace, in one step:
 
 ```
 /plugin install genos --marketplace genos-tech/genos-claude-plugin
 ```
 
+In claude.ai or Claude Desktop, add [the Genos plugin from Claude's directory](https://claude.ai/customize/plugins/id/b148d850-07a6-453e-9d75-ac961d86c1fa%40anthropic-plugin-directory?via=directory).
+That is the directory's edition of this plugin: seventeen skills, no hooks, and its setup writes no files. If you cannot
+add it from there, upload `genos-claude-plugin.zip` from the latest release instead (Plugins, or Customize then
+Plugins; Add, then Upload plugin). Add one or the other, not both.
+
 ## First steps
 
 1. Connect Genos and sign in. Genos shows its own approval page, which names the app and the permissions it asks for.
    In Claude Code, run `/mcp`, choose **genos** and sign in.
-2. Run `/genos:setup`. It checks the connection, shows you the Genos working rules, and writes them to the memory file
-   you choose, only after your yes.
+2. Run `/genos:setup`. It checks the connection. In Claude Code it also shows you the Genos working rules and writes
+   them to the memory file you choose, only after your yes.
 3. Ask for something: "Catch me up on my Genos tasks", or "Plan the website launch in Genos".
 
 ## What runs on your computer
