@@ -18,7 +18,7 @@ You get: the comments that ask something of you and have no answer yet, most urg
    - One line: how many wait for an answer, on how many tasks, over how many days.
    - **Answer first**, numbered, most urgent first: a blocker or a deadline that is near or past, then a decision or approval someone waits for, then a direct question, then other requests. Each: the task's display id and title linked, who asked and when, **what they need from you** in one line, and a link to the comment. Mark one not yet opened (`unread`) as "not read".
    - **Probably no answer needed**: one line with the count, and at most 5 linked tasks, so the person can check the call.
-   - **Not covered**: only what applies: how many of `stats.tasks` you did not read (a `next_offset` you did not follow), `comments_omitted`, `stats.complete` false, older comments than the period, and comments on a task's description or on notes.
+   - **Not covered**: only what applies: how many of `tasks` under `stats` you did not read (a `next_offset` you did not follow), `comments_omitted`, `complete` under `stats` false, older comments than the period, and comments on a task's description or on notes.
 
 ## Links
 - The task: its `url`. The comment: the comment's `url`. No `url`: name it without a link.
