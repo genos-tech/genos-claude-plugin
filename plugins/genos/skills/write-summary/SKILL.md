@@ -14,7 +14,7 @@ You get: one Genos note summarizing the recent part of this conversation, and a 
 ## Steps
 1. Pick the span, and take only what was said or done in it. Nothing from memory of other sessions.
 2. Write it short, in the person's language: title "Summary: <topic> (YYYY-MM-DD)", then **What we discussed**, **Decisions** (who, and why if it was said), **Done**, **Open questions and next steps**, **Links** (every task, pull request, note and web address from the span). Leave out a section with nothing in it. With a focus such as "only decisions", write only that.
-3. Place: if one Genos task is clearly the subject, a note on that task (`get_task` for its project; `create_note` with note_type task). Otherwise a personal note. Do not ask.
+3. Place: if one Genos task is clearly the subject, a note on that task (`get_task` for its project; `create_note` with note_type task). Otherwise a personal note. Do not ask. A folder the person names: `list_note_folders` (name or path) for its `folder_id`, `manage_note_folder` to create it if missing, then pass `folder_id` to `create_note`; never guess an id.
 4. If this conversation already saved a summary on the same subject, add a dated section to that note (`get_note`, then `update_note` with the whole body) instead of making a second one. Otherwise `create_note`. In a new conversation, `search_workspace` for "Summary: <topic>" and reuse a note only if the person points at it.
 5. Answer in one line with the note as a link.
 

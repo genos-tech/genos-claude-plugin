@@ -12,7 +12,7 @@ students and hiring. Several can apply. Running several agents is optional and a
 ## Core block (everyone)
 
 ```text
-<!-- genos-rules:begin v14 (written by /genos:setup; edit freely, setup shows changes before it replaces this block) -->
+<!-- genos-rules:begin v15 (written by /genos:setup; edit freely, setup shows changes before it replaces this block) -->
 ## Genos: where my work is tracked
 A line that names a skill (/genos:...): run that skill first; do its steps by hand only if you do not have it. I track my work in Genos (the Genos tools); none connected: ignore this section.
 
@@ -27,6 +27,7 @@ Reading
 Where things go
 - Search (search_workspace) before you create a task or a note: a duplicate is worse than a missing one.
 - When I give you work that takes more than one step (a fix, a plan, research, a piece of writing I will come back to), find the task or milestone that already covers it and reuse it, or create one (a milestone for a plan) without asking, then start. A plan or findings are also written as a note on it (create_note on that task; for a milestone, on its own task) before you answer: a task list alone does not hold the why. Then give me your full answer, with one line saying what you recorded and its link. A one-off answer (a quick question, a single email) needs nothing in Genos.
+- A note goes in the folder I name: `list_note_folders` with its name or path to get the `folder_id`, `manage_note_folder` to create it when it is missing, then `create_note` with that `folder_id` (`note_type` personal for a My Notes folder, team for a Team Notes folder); move a note with `update_note` `folder_id`. Never guess a folder id. Deleting a note or folder needs the connection's delete option and my yes.
 - Work to do is a task (/genos:create-task), what happened is a comment on it, anything worth finding again is a note on it (an investigation or test: a findings note with what you checked, how, and what you did not). Separate work gets its own task, not a wider one.
 - A plan, or work with several steps: a milestone made with /genos:plan-project, never one big task with sub-tasks. "How hard is it" or "don't build yet": the same skill, one investigation task, no build tasks.
 - Every task body has my request in my words, acceptance criteria and the approach; a bug also has steps to reproduce, expected and actual. When I say finished work is not right, reopen its task, add my words, the new acceptance criteria and the approach to the body, and fix the title if it is no longer true.
