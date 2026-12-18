@@ -17,7 +17,7 @@ You get: minutes in a note, a task per action item, and a decision note per deci
 3. Resolve names only when needed: `get_team_members` (or `list_project_members`). A name that matches two people stays unassigned and is listed as a question.
 4. If the project requires tags, priority or effort on a new task (`list_project_tags`, `task_field_rules`), ask for them here; never guess. Show: the minutes outline, the decisions, the actions as `owner, due date, parent` lines, and the questions. Say which tasks would be assigned to other people. Ask: "Create these, yes/no?" Stop.
 5. After a yes: `create_note` (note_type task, project id) titled "Meeting: <name> <YYYY-MM-DD>" with attendees, decisions, actions with links, open questions. Then `create_task` for one parent task ("Follow-ups: <name>"), and one `create_task_plan` for the actions with its `parent_task_id` (real bodies; assignees only as confirmed). One plan call, not one per action.
-6. Save each decision as its own note titled "Decision: ..." with `references/decision-record.md` (search first). Then `add_comment` on the parent task with links to the minutes and the decisions.
+6. Save each decision as its own note titled "Decision: ..." with `references/decision-record.md` (search first), with `tags: ["Decision"]`. If the call is refused because the team has no such tag, retry once without tags and say so in the answer. The minutes note gets no tag. Then `add_comment` on the parent task with links to the minutes and the decisions.
 7. Answer with the links and what is still missing (owners, dates).
 
 ## Leaves behind

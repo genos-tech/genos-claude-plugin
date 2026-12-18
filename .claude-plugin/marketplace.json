@@ -11,7 +11,7 @@
       "name": "genos",
       "source": "./plugins/genos",
       "description": "Genos workspace connector (MCP) with the workflow skills: work your Genos tasks, milestones and notes from Claude, with a clear record of every decision.",
-      "version": "0.8.25",
+      "version": "0.8.27",
       "author": {
         "name": "Genos"
       },
@@ -22,7 +22,7 @@
       "name": "genos-engineering",
       "source": "./plugins/genos-engineering",
       "description": "Genos skills for software engineers: start a task, file a bug, open and ready a pull request, close out after a merge. Install it next to the genos plugin.",
-      "version": "0.1.13",
+      "version": "0.1.14",
       "author": {
         "name": "Genos"
       },
@@ -99,7 +99,7 @@
       "name": "genos-research",
       "source": "./plugins/genos-research",
       "description": "Genos skills for researchers: log an experiment as a findings note, keep a literature review, plan a study, write the weekly research update. Install it next to the genos plugin.",
-      "version": "0.1.8",
+      "version": "0.1.9",
       "author": {
         "name": "Genos"
       },

@@ -53,8 +53,16 @@ The hooks are short `bash` scripts in `hooks/`. They run only in Claude Code.
 | After `git commit` or `gh pr create` | The command that ran, not its output | Suggests linking the work to its Genos task |
 | Claude finishes a turn | This session's transcript on your computer, only to count commits, pull requests and changes made in Genos | Reminds you to leave a completion comment on the task |
 
-What the hooks read stays on your computer. Turn them all off with `GENOS_HOOKS=off`, in your shell or in the `env` block
-of `~/.claude/settings.json`.
+What these three hooks read stays on your computer. Turn them off with `GENOS_HOOKS=off`, in your shell or in the `env`
+block of `~/.claude/settings.json`.
+
+A fourth hook asks Genos for data, once, after you run `/compact` or `/clear` in Claude Code: it reads **your tasks in
+progress** (up to eight: id, title, link and the newest comment in one line) through the plugin's own Genos connection
+and your own sign-in, and gives them to Claude, so a compacted chat does not lose their statuses. It sends the session id
+and the word `compact` or `clear`, nothing you typed. It changes nothing, does not move your catch-up window, and uses
+no AI credits. Not signed in, or Genos slow (4 seconds): it is skipped. **`GENOS_HOOKS=off` does not stop this one.**
+Set `"disableAllHooks": true` in your Claude Code settings (it turns off every hook of every plugin), sign out of the
+connection (`/mcp`), or uninstall the plugin.
 
 The plugin keeps three facts in its own data folder: the plugin version you last ran, the names of its skills, and the
 time of the last version check. It also writes a small counter file to your temporary folder, so the reminder is not
@@ -63,7 +71,8 @@ repeated.
 ## What it sends, and where
 
 - **To Genos** (`api.genosai.dev`): when Claude uses a Genos tool, your request and the data that request needs. Genos
-  runs it with your own permissions.
+  runs it with your own permissions. After `/compact` or `/clear`, the hook above also sends the session id and the word
+  `compact` or `clear`.
 - **To GitHub** (`api.github.com`): only if you installed the plugin from our own marketplace
   (`genos-tech/genos-claude-plugin`), one request a day to read the latest version number. It carries no Genos data, no
   account and no version of yours; GitHub sees your IP address, as for any web request. `GENOS_HOOKS=off` or

@@ -1,7 +1,23 @@
 {
-    "description": "Genos: suggestions only (point Claude at the user's Genos work, link commits and PRs to their task, remind to record, and say once a day when a newer plugin version is published). Turn off with GENOS_HOOKS=off.",
+    "description": "Genos: suggestions only (point Claude at the user's Genos work, link commits and PRs to their task, remind to record, say once a day when a newer plugin version is published, and after /compact or /clear read your tasks in progress from Genos). Turn off the local hooks with GENOS_HOOKS=off; the Genos read needs disableAllHooks.",
     "hooks": {
         "SessionStart": [
+            {
+                "matcher": "compact,clear",
+                "hooks": [
+                    {
+                        "type": "mcp_tool",
+                        "server": "plugin:genos:genos",
+                        "tool": "hook_wip_tasks",
+                        "input": {
+                            "session_id": "${session_id}",
+                            "source": "${source}"
+                        },
+                        "timeout": 4,
+                        "statusMessage": "Genos: your tasks in progress"
+                    }
+                ]
+            },
             {
                 "hooks": [
                     {
