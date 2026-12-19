@@ -232,3 +232,40 @@ genos_commands() {
 # Genos server starts with one of these and no read tool does. A new write verb must be added here.
 genos_write_verbs='create|update|add|edit|save|manage|assign|delete|remove|restore|comment_on|reply_to|resolve|approve|decline|favorite|set|tune|forget|run_my'
 GENOS_RE_WRITE_CALL='"type"[[:space:]]*:[[:space:]]*"tool_use"[[:space:]]*,[[:space:]]*("id"[[:space:]]*:[[:space:]]*"[^"]*"[[:space:]]*,[[:space:]]*)?"name"[[:space:]]*:[[:space:]]*"mcp__[^"]*[Gg]enos[^"]*__('"$genos_write_verbs"')_[a-z0-9_]*"'
+
+# A page written to disk (MIP-3407).
+# `cat > page.html <<EOF` and `cat <<EOF > page.html`, in a command's JSON text: the one way to write a page from
+# Bash that can be read from the command itself. The target is a plain path: no variable, no space.
+genos_re_html_target='>[[:space:]]*(\\"|'\'')?[^][:space:]"'\''\\$`;|&<>()*?]+\.html?(\\"|'\'')?'
+GENOS_RE_HTML_HEREDOC="${genos_re_start}"'cat[[:space:]]*('"$genos_re_html_target"'[[:space:]]*<<|<<-?[[:space:]]*[^[:space:]<>;|&]+[[:space:]]*'"$genos_re_html_target"')'
+
+# genos_in_git_repo <folder>: succeeds when the folder or one above it holds .git (a folder, or a file in a
+# worktree). It does not run git: on a Mac without the developer tools, git opens an install window.
+genos_in_git_repo() {
+    local d
+    d=$(cd "$1" 2>/dev/null && pwd -P) || return 1
+    while [ -n "$d" ]; do
+        [ -e "$d/.git" ] && return 0
+        d=${d%/*}
+    done
+    [ -e /.git ]
+}
+
+# genos_page_hint <file>: one line of context when the file is a whole HTML page outside a git repository (inside
+# one it is source code). Once per file and session: the files already named are kept in a marker file, and when
+# that cannot be written nothing is said rather than said again at every write.
+genos_page_hint() {
+    local file=$1 dir marker
+    case "$file" in *.html | *.htm | *.HTML | *.HTM) ;; *) return 0 ;; esac
+    [ -f "$file" ] && [ -r "$file" ] || return 0
+    grep -Eiq '<!doctype html|<html|<body' "$file" 2>/dev/null || return 0
+    case "$file" in */*) dir=${file%/*} ;; *) dir=. ;; esac
+    dir=$(cd "${dir:-/}" 2>/dev/null && pwd -P) || return 0
+    genos_in_git_repo "$dir" && return 0
+    file="$dir/${file##*/}"
+    marker=$(genos_marker pages)
+    [ -n "$marker" ] || return 0
+    grep -Fxq -- "$file" "$marker" 2>/dev/null && return 0
+    { printf '%s\n' "$file" >>"$marker"; } 2>/dev/null || return 0
+    genos_emit_context PostToolUse "Genos: if a person will open this page or work from it, save it with save_html_note and give them the Genos link, not the file path. Skip this if they asked for a file, if it is part of a code project, or if no Genos tools are available."
+}

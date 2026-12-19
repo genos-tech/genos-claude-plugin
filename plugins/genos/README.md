@@ -51,12 +51,13 @@ The hooks are short `bash` scripts in `hooks/`. They run only in Claude Code.
 | --- | --- | --- |
 | A session starts | Your Claude memory files, only to see whether the Genos rules are there and which version | Adds a short note to Claude's context: use the Genos tools when they are connected. After a plugin update, shows you one line with what is new |
 | After `git commit` or `gh pr create` | The command that ran, not its output | Suggests linking the work to its Genos task |
+| Claude writes an HTML page outside a git repository | The file's path, and whether it is a whole page | Suggests saving a page made for a person in Genos, once per file and session |
 | Claude finishes a turn | This session's transcript on your computer, only to count commits, pull requests and changes made in Genos | Reminds you to leave a completion comment on the task |
 
-What these three hooks read stays on your computer. Turn them off with `GENOS_HOOKS=off`, in your shell or in the `env`
+What these four hooks read stays on your computer. Turn them off with `GENOS_HOOKS=off`, in your shell or in the `env`
 block of `~/.claude/settings.json`.
 
-A fourth hook asks Genos for data, once, after you run `/compact` or `/clear` in Claude Code: it reads **your tasks in
+A fifth hook asks Genos for data, once, after you run `/compact` or `/clear` in Claude Code: it reads **your tasks in
 progress** (up to eight: id, title, link and the newest comment in one line) through the plugin's own Genos connection
 and your own sign-in, and gives them to Claude, so a compacted chat does not lose their statuses. It sends the session id
 and the word `compact` or `clear`, nothing you typed. It changes nothing, does not move your catch-up window, and uses
@@ -65,8 +66,8 @@ Set `"disableAllHooks": true` in your Claude Code settings (it turns off every h
 connection (`/mcp`), or uninstall the plugin.
 
 The plugin keeps three facts in its own data folder: the plugin version you last ran, the names of its skills, and the
-time of the last version check. It also writes a small counter file to your temporary folder, so the reminder is not
-repeated.
+time of the last version check. It also writes two small files to your temporary folder (a counter, and the paths of
+the pages it named), so a reminder is not repeated.
 
 ## What it sends, and where
 
