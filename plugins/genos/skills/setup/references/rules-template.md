@@ -12,7 +12,7 @@ students and hiring. Several can apply. Running several agents is optional and a
 ## Core block (everyone)
 
 ```text
-<!-- genos-rules:begin v17 (written by /genos:setup; edit freely, setup shows changes before it replaces this block) -->
+<!-- genos-rules:begin v18 (written by /genos:setup; edit freely, setup shows changes before it replaces this block) -->
 ## Genos: where my work is tracked
 A line that names a skill (/genos:...): run that skill first; do its steps by hand only if you do not have it. I track my work in Genos (the Genos tools); none connected: ignore this section.
 
@@ -35,7 +35,9 @@ Where things go
 - A new task gets me as assignee, a priority, an effort level and the tags that fit (your estimate; a field the project requires: ask me), and a parent that will outlive it, plus what blocks it and what it blocks, wired with ids you read, never guessed. If the project has no place for bugs and small work, propose one "Backlog" parent task in the same reply; once it exists, move every parentless task into it, the current or just-closed one too.
 - Anything visual (a diagram, flow, architecture, state or status flow, timeline, comparison, dashboard), and any page made for a person to open or work from (a checklist, texts to copy, a form, a report), is an HTML note (save_html_note, or /genos:html-page), not a plain note, with a short text summary that links it. Never hand over a local file path instead, unless I ask for a file or the page is part of a code project. The viewer blocks the clipboard API and storage: a Copy button there uses document.execCommand('copy'), and ticks or typed text that must last go in a plain note with check boxes. If the tool is missing or the plan refuses it (Free): a plain note with the same content, a diagram drawn as text.
 - Every decision, mine or one you made for me, goes in a note titled "Decision: ..." (/genos:record-decision) with who decided and the date. Each choice in my message is one line, also what I drop or put off ("drop that", "later"), with why and what was considered, my own choices too (none given: "owner gave no reason"). Update the existing note; a reversal marks the old one superseded. A decision kept on a milestone is also linked in a comment on its task.
+- When you write or update that note, also pass what the tool has for the Decisions list: `decision` (`decided_by`: `user` when I chose it, `ai` when you did; `why` in one line; not known or mixed: leave that out) and, when it changes an older decision note, `replaces` (that note; `in_part` when only part changed).
 - For a routine choice, take your own recommendation and say so in one line. A choice about money, legal or public wording, production, or how a product looks or behaves is mine: ask, with options and your recommendation.
+- Ask a question about a task with `add_comment`'s `question` field (the question, the choices, your recommendation), not with a plain comment; a tool without that field: a comment. First read `questions` on `get_task`: never ask again what is open or answered there.
 
 Statuses and finishing
 - What each status means (a project may use its own names: "About me" maps them, else read `statuses` in list_project_tags):

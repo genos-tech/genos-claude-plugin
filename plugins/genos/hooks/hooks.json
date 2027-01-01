@@ -1,5 +1,5 @@
 {
-    "description": "Genos: suggestions only (point Claude at the user's Genos work, link commits and PRs to their task, save a page made for a person in Genos, remind to record, say once a day when a newer plugin version is published, and after /compact or /clear read your tasks in progress from Genos). Turn off the local hooks with GENOS_HOOKS=off; the Genos read needs disableAllHooks.",
+    "description": "Genos: suggestions only (point Claude at the user's Genos work, link commits and PRs to their task, save a page made for a person in Genos, remind to record, say once a day when a newer plugin version is published, after /compact or /clear read your tasks in progress from Genos, and with your prompt read the answers people gave to questions Claude asked in Genos). Turn off the local hooks with GENOS_HOOKS=off; the Genos reads need disableAllHooks.",
     "hooks": {
         "SessionStart": [
             {
@@ -28,6 +28,21 @@
                 ]
             }
         ],
+        "UserPromptSubmit": [
+            {
+                "hooks": [
+                    {
+                        "type": "mcp_tool",
+                        "server": "plugin:genos:genos",
+                        "tool": "hook_answers",
+                        "input": {
+                            "session_id": "${session_id}"
+                        },
+                        "timeout": 2
+                    }
+                ]
+            }
+        ],
         "PostToolUse": [
             {
                 "matcher": "Bash",
@@ -46,6 +61,21 @@
                         "type": "command",
                         "command": "bash \"${CLAUDE_PLUGIN_ROOT}/hooks/post-write.sh\"",
                         "timeout": 5
+                    }
+                ]
+            },
+            {
+                "matcher": "mcp__.*[Gg]enos.*__add_comment$",
+                "hooks": [
+                    {
+                        "type": "mcp_tool",
+                        "server": "plugin:genos:genos",
+                        "tool": "hook_answers",
+                        "input": {
+                            "session_id": "${session_id}",
+                            "asked": "${tool_input.question.text}"
+                        },
+                        "timeout": 2
                     }
                 ]
             }

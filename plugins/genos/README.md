@@ -15,7 +15,8 @@ gives it eighteen skills for working there, so plans, decisions and progress are
   - Plans and tasks: `/genos:plan-project`, `/genos:create-task`, `/genos:tidy-board`, `/genos:handoff`
   - Writing things down: `/genos:record-decision`, `/genos:meeting-notes`, `/genos:write-summary`,
     `/genos:write-html-summary`, `/genos:html-page`, `/genos:dashboard-page`
-- **Three small hooks** for Claude Code. They only suggest. None blocks a tool call; one may give Claude one more turn, once per session, to record work.
+- **Small hooks** for Claude Code. They suggest, or bring Claude something from your own Genos. None blocks a tool call;
+  one may give Claude one more turn, once per session, to record work.
 
 ## What you need
 
@@ -57,12 +58,19 @@ The hooks are short `bash` scripts in `hooks/`. They run only in Claude Code.
 What these four hooks read stays on your computer. Turn them off with `GENOS_HOOKS=off`, in your shell or in the `env`
 block of `~/.claude/settings.json`.
 
-A fifth hook asks Genos for data, once, after you run `/compact` or `/clear` in Claude Code: it reads **your tasks in
+Two more hooks ask Genos for data. The first runs once, after you run `/compact` or `/clear` in Claude Code: it reads **your tasks in
 progress** (up to eight: id, title, link and the newest comment in one line) through the plugin's own Genos connection
 and your own sign-in, and gives them to Claude, so a compacted chat does not lose their statuses. It sends the session id
 and the word `compact` or `clear`, nothing you typed. It changes nothing, does not move your catch-up window, and uses
-no AI credits. Not signed in, or Genos slow (4 seconds): it is skipped. **`GENOS_HOOKS=off` does not stop this one.**
-Set `"disableAllHooks": true` in your Claude Code settings (it turns off every hook of every plugin), sign out of the
+no AI credits. Not signed in, or Genos slow (4 seconds): it is skipped.
+
+The second runs with each prompt. When you have answered a question Claude asked in a Genos task comment, it gives Claude
+your answer, and Genos shows "Picked up by Claude" with the time. It sends the session id, never your prompt's text;
+after Claude asks a question it also sends that question's words, so the answer goes back to the session that asked. Genos
+slow (2 seconds): skipped. Not signed in, or Genos unreachable: Claude Code shows a one-line hook error and your prompt
+goes through.
+
+**`GENOS_HOOKS=off` does not stop these two.** Set `"disableAllHooks": true` in your Claude Code settings (it turns off every hook of every plugin), sign out of the
 connection (`/mcp`), or uninstall the plugin.
 
 The plugin keeps three facts in its own data folder: the plugin version you last ran, the names of its skills, and the
@@ -72,8 +80,8 @@ the pages it named), so a reminder is not repeated.
 ## What it sends, and where
 
 - **To Genos** (`api.genosai.dev`): when Claude uses a Genos tool, your request and the data that request needs. Genos
-  runs it with your own permissions. After `/compact` or `/clear`, the hook above also sends the session id and the word
-  `compact` or `clear`.
+  runs it with your own permissions. The two hooks above also send the session id (with the word `compact` or `clear`
+  after those), and the words of a question Claude has just asked.
 - **To GitHub** (`api.github.com`): only if you installed the plugin from our own marketplace
   (`genos-tech/genos-claude-plugin`), one request a day to read the latest version number. It carries no Genos data, no
   account and no version of yours; GitHub sees your IP address, as for any web request. `GENOS_HOOKS=off` or
