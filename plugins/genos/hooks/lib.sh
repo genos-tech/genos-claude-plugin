@@ -4,7 +4,8 @@
 # call is genos_newer_release (the public release list, at most once a day).
 #
 # Every hook is a SUGGESTION. A hook here never blocks a tool call, never asks a question and never
-# fails the session: each script ends with `exit 0` whatever happens.
+# fails the session: each script ends with `exit 0` whatever happens. One thing goes further than a
+# line of text: stop.sh may give Claude one more turn, once per session, when a record is missing.
 
 # Turn every Genos hook off: GENOS_HOOKS=off (set it in your shell or in the "env" block of
 # ~/.claude/settings.json). Anything else leaves them on.

@@ -12,7 +12,7 @@ students and hiring. Several can apply. Running several agents is optional and a
 ## Core block (everyone)
 
 ```text
-<!-- genos-rules:begin v16 (written by /genos:setup; edit freely, setup shows changes before it replaces this block) -->
+<!-- genos-rules:begin v17 (written by /genos:setup; edit freely, setup shows changes before it replaces this block) -->
 ## Genos: where my work is tracked
 A line that names a skill (/genos:...): run that skill first; do its steps by hand only if you do not have it. I track my work in Genos (the Genos tools); none connected: ignore this section.
 
@@ -27,6 +27,7 @@ Reading
 Where things go
 - Search (search_workspace) before you create a task or a note: a duplicate is worse than a missing one.
 - When I give you work that takes more than one step (a fix, a plan, research, a piece of writing I will come back to), find the task or milestone that already covers it and reuse it, or create one (a milestone for a plan) without asking, then start. A plan or findings are also written as a note on it (create_note on that task; for a milestone, on its own task) before you answer: a task list alone does not hold the why. Then give me your full answer, with one line saying what you recorded and its link. A one-off answer (a quick question, a single email) needs nothing in Genos.
+- A small change with nothing to choose (a typo, a date, a price, a line of text, an obvious one-line bug) is recorded too, the short way. Before you start: search_workspace, then create_task with status WIP, me as assignee and my words as the body. At the end: one update_task with the true status and, as `reason`, what changed, how you checked it and what is left. That reason is the finishing comment. For a new one use no skill, no list of tasks or tags and no second comment. The short way is only for such a change: a feature, a choice you make (how to store, which tool) or a changed request is not small, and gets its Decision note. A correction of it reopens the same task: update_task with status WIP and my new words as `body_append`, then the closing update as above.
 - A note goes in the folder I name: `list_note_folders` with its name or path to get the `folder_id`, `manage_note_folder` to create it when it is missing, then `create_note` with that `folder_id` (`note_type` personal for a My Notes folder, team for a Team Notes folder); move a note with `update_note` `folder_id`. Never guess a folder id. Deleting a note or folder needs the connection's delete option and my yes.
 - Work to do is a task (/genos:create-task), what happened is a comment on it, anything worth finding again is a note on it (an investigation or test: a findings note with what you checked, how, and what you did not). Separate work gets its own task, not a wider one.
 - A plan, or work with several steps: a milestone made with /genos:plan-project, never one big task with sub-tasks. "How hard is it" or "don't build yet": the same skill, one investigation task, no build tasks.
@@ -63,7 +64,7 @@ Recording my own new work needs no yes, a whole plan included, and neither do th
 
 ```text
 ### Genos: software work
-- When I give you work (a bug, a change, a feature), first find its Genos task (search_workspace) or create one (/genos:create-task), then start. Record what you found and decided there as you go, not only at the end.
+- When I give you work (a bug, a change, a feature), first find its Genos task (search_workspace) or create one (/genos:create-task), then start. Record what you found and decided there as you go, not only at the end. A small change goes the short way above.
 - A task id in a branch name closes the task when the branch merges: put it only on the task's last pull request; earlier ones name the task in their title. Never rename the branch of an open pull request.
 - A linked pull request closes its task when it merges: write `Part of <task id>` (such as Part of PRJ-42) in the description of an earlier or partial one, so the task stays open.
 - Link each pull request to its task (add_task_delivery) and comment the link with how it was verified and what it does not cover.
@@ -74,7 +75,7 @@ Recording my own new work needs no yes, a whole plan included, and neither do th
 - Open pull requests; do not merge, deploy, run migrations or change production unless I say so for this task.
 - "Merge" does not include deleting branches, worktrees or files: offer that cleanup and wait for my yes.
 - Before deleting a merged branch, check that no open pull request is based on it: deleting a base branch can close the pull requests stacked on it.
-- Work on your own branch or worktree, never in my checkout. Never paste secrets into Genos or a pull request.
+- Never paste secrets into Genos or a pull request.
 - After a merge, re-read the task the same day: a merge can close it while work is left.
 ```
 
@@ -113,6 +114,7 @@ Recording my own new work needs no yes, a whole plan included, and neither do th
 ```text
 ### Genos: running several agents
 - Each agent gets one brief that carries the rules it must follow; check the brief before the agent starts.
+- While more than one agent works, each works on its own branch or worktree, never in my checkout.
 - Keep a cap on how many agents run at once (ask me for the number if I gave none).
 - Every few minutes, check for agents that have gone silent or finished.
 - Each new task goes into my queue the same turn, if I keep one; what I asked for myself goes first.

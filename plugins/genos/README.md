@@ -15,7 +15,7 @@ gives it eighteen skills for working there, so plans, decisions and progress are
   - Plans and tasks: `/genos:plan-project`, `/genos:create-task`, `/genos:tidy-board`, `/genos:handoff`
   - Writing things down: `/genos:record-decision`, `/genos:meeting-notes`, `/genos:write-summary`,
     `/genos:write-html-summary`, `/genos:html-page`, `/genos:dashboard-page`
-- **Three small hooks** for Claude Code. They only suggest; they never block you or Claude.
+- **Three small hooks** for Claude Code. They only suggest. None blocks a tool call; one may give Claude one more turn, once per session, to record work.
 
 ## What you need
 
@@ -52,7 +52,7 @@ The hooks are short `bash` scripts in `hooks/`. They run only in Claude Code.
 | A session starts | Your Claude memory files, only to see whether the Genos rules are there and which version | Adds a short note to Claude's context: use the Genos tools when they are connected. After a plugin update, shows you one line with what is new |
 | After `git commit` or `gh pr create` | The command that ran, not its output | Suggests linking the work to its Genos task |
 | Claude writes an HTML page outside a git repository | The file's path, and whether it is a whole page | Suggests saving a page made for a person in Genos, once per file and session |
-| Claude finishes a turn | This session's transcript on your computer, only to count commits, pull requests and changes made in Genos | Reminds you to leave a completion comment on the task |
+| Claude finishes a turn | This session's transcript on your computer, to count commits, pull requests and changes made in Genos; for the one extra turn also the paths of edited files and the task statuses set | Reminds you to leave a completion comment on the task. Once per session, with the Genos rules installed and a Genos connection that can write: if a file change or commit was not written to Genos, or a task is still marked in progress, Claude gets one more turn to record it |
 
 What these four hooks read stays on your computer. Turn them off with `GENOS_HOOKS=off`, in your shell or in the `env`
 block of `~/.claude/settings.json`.
