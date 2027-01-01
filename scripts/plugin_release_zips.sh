@@ -13,6 +13,8 @@
 #   - every plugin has a .claude-plugin/plugin.json that is valid JSON, whose name equals its
 #     folder and whose version is semver; a plugin's .mcp.json, when present, is valid JSON;
 #   - the manifest is at the zip root (zip is built from inside the plugin folder).
+# The zips are for claude.ai and Claude Desktop. The command Claude Code runs when it connects
+# (`headersHelper` and mcp-headers.sh, MIP-4240) is left out, so their connector stays as it was.
 # Prints one "<zip file>" line per zip on stdout (progress goes to stderr).
 set -euo pipefail
 
@@ -57,7 +59,19 @@ done
 for name in "${ORDER[@]}"; do
     zipfile="$out/$(zipname "$name")"
     rm -f "$zipfile"
-    (cd "$root/plugins/$name" && zip -qr "$zipfile" . -x '*.DS_Store')
+    (cd "$root/plugins/$name" && zip -qr "$zipfile" . -x '*.DS_Store' .mcp.json mcp-headers.sh)
+    if [ -f "$root/plugins/$name/.mcp.json" ]; then
+        staged=$(mktemp -d)
+        python3 -c '
+import json, sys
+data = json.load(open(sys.argv[1]))
+for server in data.get("mcpServers", {}).values():
+    server.pop("headersHelper", None)
+print(json.dumps(data, indent=2))
+' "$root/plugins/$name/.mcp.json" > "$staged/.mcp.json"
+        (cd "$staged" && zip -q "$zipfile" .mcp.json)
+        rm -rf "$staged"
+    fi
     # the manifest must sit at the zip root, and still parse from inside the zip
     unzip -p "$zipfile" .claude-plugin/plugin.json | python3 -m json.tool > /dev/null \
         || fail "$name: manifest is not at the zip root"

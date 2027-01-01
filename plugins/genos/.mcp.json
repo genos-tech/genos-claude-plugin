@@ -2,7 +2,8 @@
   "mcpServers": {
     "genos": {
       "type": "http",
-      "url": "https://api.genosai.dev/api/public/v1/mcp/core"
+      "url": "https://api.genosai.dev/api/public/v1/mcp/core",
+      "headersHelper": "bash \"${CLAUDE_PLUGIN_ROOT}/mcp-headers.sh\""
     }
   }
 }

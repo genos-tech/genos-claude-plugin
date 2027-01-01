@@ -80,6 +80,10 @@ the pages it named), so a reminder is not repeated.
   `CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC` turns it off. Installed from anywhere else, the plugin does not make this
   request.
 
+- **To Genos, from Claude Code:** with each request, a short number for the window, so that two of your windows see
+  each other on a task. `mcp-headers.sh` makes it when Claude Code connects (it is not a hook): a checksum of the
+  Claude Code process's id and start time, and on Linux your computer's boot id. It carries nothing about you or your files.
+
 Nothing else is sent anywhere.
 
 ## Good to know
