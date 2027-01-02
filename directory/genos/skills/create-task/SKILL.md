@@ -9,7 +9,7 @@ You get: the task or tasks you asked for, each with a parent or milestone, its b
 
 ## Input
 - What the work is, in the person's words. Ask one question at a time, only for what is missing: the result that counts as done. Never ask the person to write the body.
-- The project: ask only if two match. Never create a project: if none fits, say so and ask.
+- The project: ask only if two match. Never create a project: if none fits, say so and ask. No project of their own yet (none, or only sample projects: `list_projects` says so): keep it as a personal note (`create_note`, `note_type` personal), then offer: once they make a project in Genos (Tasks > New Project), you file it there.
 - A due date or assignee only if they give one.
 
 ## Steps
